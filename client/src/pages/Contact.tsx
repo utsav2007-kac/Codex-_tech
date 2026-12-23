@@ -11,14 +11,22 @@ import {
   MessageSquare,
   CheckCircle2,
   AlertCircle,
-  Loader2,
   Send,
+  User,
+  Tag,
 } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Button } from '../components/ui/Button';
 import { siteConfig } from '../config/site';
 import { api } from '../services/api';
+import {
+  CodexFieldLabel,
+  CodexFormHeader,
+  CodexSubmitButton,
+  codexInputBaseClass,
+  codexInputErrorClass,
+} from '../components/forms/CodexFormPrimitives';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -311,21 +319,15 @@ export const Contact: React.FC = () => {
 
             {/* Interactive Contact Form (7 cols) */}
             <div className="lg:col-span-7">
-              <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200/90 shadow-xl shadow-slate-900/5">
-                <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-gray-200/70">
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900 tracking-tight">
-                      Send Us an Inquiry
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                      Submit your query and our recruiting directors will respond within 4 business hours.
-                    </p>
-                  </div>
-                  <span className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-bold text-emerald-700 shrink-0">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    4-Hour SLA
-                  </span>
-                </div>
+              <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xl shadow-slate-900/5">
+                <CodexFormHeader
+                  badgeIcon={MessageSquare}
+                  badgeText="4-Hour Response SLA"
+                  titleLead="Send Us an"
+                  titleAccent="Inquiry"
+                  subtitle="Submit your query and our recruiting directors will respond within 4 business hours."
+                  cornerIcon={Mail}
+                />
 
                 {submitSuccess ? (
                   <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
@@ -351,23 +353,23 @@ export const Contact: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-navy-900 mb-1.5">Your Full Name *</label>
+                        <CodexFieldLabel icon={User} label="Your Full Name" required />
                         <input
                           type="text"
                           {...register('name')}
                           placeholder="Jane Smith"
-                          className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 bg-white transition-all shadow-sm"
+                          className={errors.name ? codexInputErrorClass : codexInputBaseClass}
                         />
                         {errors.name && <p className="text-[11px] text-red-500 mt-1 font-medium">{errors.name.message}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-navy-900 mb-1.5">Email Address *</label>
+                        <CodexFieldLabel icon={Mail} label="Email Address" required />
                         <input
                           type="email"
                           {...register('email')}
                           placeholder="jane@example.com"
-                          className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 bg-white transition-all shadow-sm"
+                          className={errors.email ? codexInputErrorClass : codexInputBaseClass}
                         />
                         {errors.email && <p className="text-[11px] text-red-500 mt-1 font-medium">{errors.email.message}</p>}
                       </div>
@@ -375,60 +377,51 @@ export const Contact: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-navy-900 mb-1.5">Phone Number *</label>
+                        <CodexFieldLabel icon={Phone} label="Phone Number" required />
                         <input
                           type="tel"
                           {...register('phone')}
                           placeholder="+1 (555) 000-0000"
-                          className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 bg-white transition-all shadow-sm"
+                          className={errors.phone ? codexInputErrorClass : codexInputBaseClass}
                         />
                         {errors.phone && <p className="text-[11px] text-red-500 mt-1 font-medium">{errors.phone.message}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-navy-900 mb-1.5">Subject *</label>
+                        <CodexFieldLabel icon={Tag} label="Subject" required />
                         <input
                           type="text"
                           {...register('subject')}
                           placeholder="e.g. Hiring Consultation / Career Placement"
-                          className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 bg-white transition-all shadow-sm"
+                          className={errors.subject ? codexInputErrorClass : codexInputBaseClass}
                         />
                         {errors.subject && <p className="text-[11px] text-red-500 mt-1 font-medium">{errors.subject.message}</p>}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 mb-1.5">Message Details *</label>
+                      <CodexFieldLabel icon={MessageSquare} label="Message Details" required />
                       <textarea
                         {...register('message')}
-                        rows={5}
+                        rows={4}
                         placeholder="Please describe your background, technical requirements, or target timeline..."
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 bg-white transition-all shadow-sm resize-y"
+                        className={`${errors.message ? codexInputErrorClass : codexInputBaseClass} resize-y`}
                       />
                       {errors.message && <p className="text-[11px] text-red-500 mt-1 font-medium">{errors.message.message}</p>}
                     </div>
 
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="lg"
-                      className="w-full justify-center bg-[#C2410C] hover:bg-[#9A3412] text-white shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 transition-all text-sm font-bold py-3.5 rounded-xl"
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        <span className="flex items-center gap-2">
-                          <Loader2 className="w-5 h-5 animate-spin" /> Transmitting Message...
-                        </span>
-                      ) : (
-                        <span className="flex items-center gap-2">
-                          <Send className="w-4 h-4" /> Send Inquiry Message
-                        </span>
-                      )}
-                    </Button>
+                    <div className="pt-1">
+                      <CodexSubmitButton
+                        isSubmitting={isSubmitting}
+                        loadingText="Transmitting Message..."
+                        label="Send Inquiry Message"
+                        icon={Send}
+                      />
+                    </div>
 
-                    <p className="text-[11px] text-slate-500 leading-relaxed pt-2 border-t border-gray-200/80">
-                      By providing a telephone number and submitting this form you are consenting to be contacted by SMS text message. Message frequency may vary. Message & data rates may apply. You can reply STOP to opt-out of further messaging or HELP for more information. Refer to our{' '}
-                      <Link to="/privacy-policy" className="text-[#C2410C] hover:underline font-semibold">
+                    <p className="text-[11px] text-slate-500 leading-relaxed pt-2 border-t border-slate-100">
+                      By providing a telephone number and submitting this form you are consenting to be contacted by SMS text message. Message frequency may vary. Message &amp; data rates may apply. You can reply STOP to opt-out of further messaging or HELP for more information. Refer to our{' '}
+                      <Link to="/privacy-policy" className="text-[#2563EB] hover:underline font-semibold">
                         Privacy Policy
                       </Link>.
                     </p>

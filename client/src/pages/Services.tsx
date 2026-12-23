@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Zap,
@@ -89,7 +90,7 @@ const ALL_SERVICES_DATA: ServiceDetailData[] = [
       'Pre-vetted Cloud, DevOps, Data & Full-Stack engineers',
       'Rigorous GitHub production code and system audits',
       'Flexible W-2, C2C & 1099 engagement contracts',
-      '30-Day risk-free talent replacement guarantee',
+      '30-Day risk-free talent replacement policy',
     ],
     badge: 'ENTERPRISE STAFFING',
     badgeStyle: 'bg-blue-100 text-[#1D4ED8] border-blue-200',
@@ -240,7 +241,7 @@ const ALL_SERVICES_DATA: ServiceDetailData[] = [
 
 export const Services: React.FC = () => {
   const outletCtx = useOutletContext<{ onOpenConsultation?: () => void }>() || {};
-  const onOpenConsultation = outletCtx.onOpenConsultation || (() => {});
+  const onOpenConsultation = outletCtx.onOpenConsultation || (() => { });
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -484,19 +485,17 @@ export const Services: React.FC = () => {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                  selectedCategory === cat.id
-                    ? 'bg-[#0F172A] text-white shadow-sm'
-                    : 'bg-white text-[#475569] hover:text-[#0F172A] border border-[#CBD5E1] hover:border-[#94A3B8]'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer flex items-center gap-2 ${selectedCategory === cat.id
+                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  : 'bg-white text-[#475569] hover:text-[#0F172A] border border-[#CBD5E1] hover:border-[#94A3B8]'
+                  }`}
               >
                 <span>{cat.label}</span>
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                    selectedCategory === cat.id
-                      ? 'bg-white/20 text-white'
-                      : 'bg-slate-100 text-[#64748B]'
-                  }`}
+                  className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${selectedCategory === cat.id
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 text-[#64748B]'
+                    }`}
                 >
                   {cat.count}
                 </span>
@@ -504,9 +503,9 @@ export const Services: React.FC = () => {
             ))}
           </div>
 
-          {/* The 9 Service Cards Grid */}
+          {/* The 9-Step Service Journey Graph (No Boxes) */}
           {filteredServices.length === 0 ? (
-            <div className="py-16 text-center bg-white rounded-3xl border border-[#E2E8F0] p-8">
+            <div className="py-16 text-center p-8">
               <Search className="w-10 h-10 text-[#94A3B8] mx-auto mb-3" />
               <h3 className="text-base font-bold text-[#0F172A] mb-1">No matching practice areas found</h3>
               <p className="text-xs text-[#64748B] mb-4">Try clearing your search query or selecting "All 9 Solutions".</p>
@@ -515,91 +514,170 @@ export const Services: React.FC = () => {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold cursor-pointer"
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
-              {filteredServices.map((service, idx) => {
-                const Icon = service.icon;
-
-                return (
-                  <div
-                    key={service.slug}
-                    className="p-7 sm:p-8 rounded-3xl bg-white border border-[#E2E8F0] shadow-xs hover:shadow-xl hover:border-orange-400/80 transition-all flex flex-col justify-between group relative overflow-hidden"
+            <div className="relative">
+              {/* Top Horizontal Journey Overview Graph (01 -> 09) */}
+              <div className="hidden lg:flex items-center justify-between relative mb-14 px-2">
+                <div className="absolute left-6 right-6 top-5 h-0.5 bg-gradient-to-r from-[#C2410C] via-[#2563EB] to-[#15803D] opacity-30" />
+                {filteredServices.map((service, idx) => (
+                  <a
+                    key={`nav-${service.slug}`}
+                    href={`#journey-step-${service.slug}`}
+                    className="relative z-10 flex flex-col items-center gap-2 group max-w-[110px] text-center"
                   >
-                    {/* Top Ribbon */}
-                    <div>
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="w-12 h-12 rounded-2xl bg-orange-50 text-[#C2410C] border border-orange-100 flex items-center justify-center font-bold shadow-2xs group-hover:scale-105 transition-transform">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${service.badgeStyle}`}
-                          >
-                            {service.badge}
-                          </span>
-                        </div>
-                      </div>
+                    <span className="w-10 h-10 rounded-full bg-white border-2 border-[#CBD5E1] group-hover:border-[#C2410C] group-hover:bg-[#C2410C] text-[#0F172A] group-hover:text-white font-numbers font-bold text-xs flex items-center justify-center shadow-xs transition-all">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[10.5px] font-heading font-semibold text-[#475569] group-hover:text-[#C2410C] leading-tight line-clamp-2 transition-colors">
+                      {service.title}
+                    </span>
+                  </a>
+                ))}
+              </div>
 
-                      {/* Title & Category */}
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1">
-                        {service.categoryLabel}
-                      </div>
-                      <h3 className="text-xl font-heading font-extrabold text-[#0F172A] mb-3 group-hover:text-[#C2410C] transition-colors leading-snug">
-                        <Link to={`/services/${service.slug}`}>{service.title}</Link>
-                      </h3>
+              {/* Vertical Connected Journey Graph */}
+              <div className="relative max-w-5xl mx-auto">
+                {/* Continuous Vertical Spine */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-6 lg:left-1/2 top-4 bottom-4 w-0.5 lg:-translate-x-1/2 bg-gradient-to-b from-[#C2410C] via-[#2563EB] to-[#15803D] opacity-30"
+                />
 
-                      {/* Highlight Banner */}
-                      <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] mb-4 flex items-start gap-2">
-                        <Sparkles className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
-                        <span className="leading-snug">{service.highlight}</span>
-                      </div>
+                <div className="space-y-12 sm:space-y-16">
+                  {filteredServices.map((service, idx) => {
+                    const Icon = service.icon;
+                    const isLeft = idx % 2 === 0;
+                    const stepNum = String(idx + 1).padStart(2, '0');
 
-                      {/* Description */}
-                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-6 font-normal">
-                        {service.desc}
-                      </p>
+                    const nodeColorMap: Record<string, { ring: string; text: string; pill: string; line: string }> = {
+                      placement: {
+                        ring: 'border-[#C2410C] text-[#C2410C] bg-orange-50',
+                        text: 'text-[#C2410C]',
+                        pill: 'bg-orange-100/90 text-[#C2410C]',
+                        line: 'from-[#C2410C]/40 to-transparent',
+                      },
+                      staffing: {
+                        ring: 'border-[#2563EB] text-[#1D4ED8] bg-blue-50',
+                        text: 'text-[#1D4ED8]',
+                        pill: 'bg-blue-100/90 text-[#1D4ED8]',
+                        line: 'from-[#2563EB]/40 to-transparent',
+                      },
+                      upskilling: {
+                        ring: 'border-[#15803D] text-[#15803D] bg-emerald-50',
+                        text: 'text-[#15803D]',
+                        pill: 'bg-emerald-100/90 text-[#15803D]',
+                        line: 'from-[#15803D]/40 to-transparent',
+                      },
+                      compliance: {
+                        ring: 'border-[#7E22CE] text-[#7E22CE] bg-purple-50',
+                        text: 'text-[#7E22CE]',
+                        pill: 'bg-purple-100/90 text-[#7E22CE]',
+                        line: 'from-[#7E22CE]/40 to-transparent',
+                      },
+                    };
+                    const colors = nodeColorMap[service.category] || nodeColorMap.placement;
 
-                      {/* Deliverables Checklist */}
-                      <div className="space-y-2 mb-6 pt-4 border-t border-[#F1F5F9]">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-2">
-                          Key Deliverables:
-                        </div>
-                        {service.deliverables.slice(0, 3).map((item, dIdx) => (
-                          <div key={dIdx} className="flex items-start gap-2 text-xs text-[#334155]">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
-                            <span className="leading-tight">{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Footer KPI & Navigation */}
-                    <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between mt-auto">
-                      <div>
-                        <div className="text-base font-numbers font-black text-[#0F172A]">
-                          {service.metric}
-                        </div>
-                        <div className="text-[10px] text-[#64748B] font-medium leading-tight">
-                          {service.metricLabel}
-                        </div>
-                      </div>
-
-                      <Link
-                        to={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#C2410C] text-white text-xs font-heading font-bold transition-all shadow-2xs cursor-pointer"
+                    return (
+                      <motion.div
+                        id={`journey-step-${service.slug}`}
+                        key={service.slug}
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-0 scroll-mt-28"
                       >
-                        <span>Details</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
+                        {/* Center Milestone Node on the Spine */}
+                        <div className="absolute left-0 lg:left-1/2 top-0 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 z-20 flex items-center justify-center">
+                          <div
+                            className={`w-12 h-12 rounded-full border-2 ${colors.ring} shadow-md flex items-center justify-center relative bg-white`}
+                          >
+                            <Icon className="w-5 h-5" />
+                            <span className="absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full bg-[#0F172A] text-white font-numbers font-bold text-[9.5px] shadow-xs">
+                              {stepNum}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Left Side Slot */}
+                        <div
+                          className={`pl-16 lg:pl-0 lg:col-span-5 ${
+                            isLeft ? 'lg:pr-12 lg:text-right' : 'lg:order-3 lg:pl-12 lg:text-left'
+                          }`}
+                        >
+                          <div className={`flex flex-wrap items-center gap-2 mb-2 ${isLeft ? 'lg:justify-end' : 'lg:justify-start'}`}>
+                            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider ${colors.pill}`}>
+                              Step {stepNum} &middot; {service.categoryLabel}
+                            </span>
+                            <span className="text-[11px] font-mono font-semibold text-slate-400">
+                              {service.sla}
+                            </span>
+                          </div>
+
+                          <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#0F172A] hover:text-[#C2410C] transition-colors leading-snug mb-2">
+                            <Link to={`/services/${service.slug}`}>{service.title}</Link>
+                          </h3>
+
+                          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-3 font-normal">
+                            {service.desc}
+                          </p>
+
+                          <div className={`flex items-center gap-4 ${isLeft ? 'lg:justify-end' : 'lg:justify-start'}`}>
+                            <div className="flex items-baseline gap-1.5">
+                              <span className={`text-base font-numbers font-black ${colors.text}`}>
+                                {service.metric}
+                              </span>
+                              <span className="text-[11px] text-[#64748B] font-medium">
+                                {service.metricLabel}
+                              </span>
+                            </div>
+
+                            <Link
+                              to={`/services/${service.slug}`}
+                              className="inline-flex items-center gap-1 text-xs font-heading font-bold text-[#0F172A] hover:text-[#C2410C] transition-colors group"
+                            >
+                              <span>Explore</span>
+                              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                            </Link>
+                          </div>
+                        </div>
+
+                        {/* Center Spacer */}
+                        <div className="hidden lg:block lg:col-span-2 lg:order-2" />
+
+                        {/* Opposite Side Slot: Clean Deliverables Stream (No Box) */}
+                        <div
+                          className={`pl-16 lg:pl-0 lg:col-span-5 ${
+                            isLeft ? 'lg:order-3 lg:pl-12' : 'lg:order-1 lg:pr-12 lg:text-right'
+                          }`}
+                        >
+                          <div className={`space-y-2 border-l-2 lg:border-l-0 ${isLeft ? 'lg:border-l-2 pl-4' : 'lg:border-r-2 pl-4 lg:pl-0 lg:pr-4'} border-slate-200/80`}>
+                            <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#94A3B8]">
+                              Journey Milestones
+                            </div>
+                            {service.deliverables.slice(0, 3).map((item, dIdx) => (
+                              <div
+                                key={dIdx}
+                                className={`flex items-start gap-2 text-xs text-[#334155] font-medium ${
+                                  !isLeft ? 'lg:flex-row-reverse' : ''
+                                }`}
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
+                                <span className="leading-snug">{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -796,7 +874,7 @@ export const Services: React.FC = () => {
                 desc: 'Specialized executive and senior search for Principal Architects, Engineering Managers, and Staff Software Engineers.',
                 metric: '18-24 Days',
                 metricLabel: 'Requisition Close Window',
-                sla: 'Backed by our 90-day retention guarantee',
+                sla: 'Backed by our 90-day retention replacement policy',
               },
               {
                 id: 'pods',
@@ -949,7 +1027,7 @@ export const Services: React.FC = () => {
               Frequently Asked <span className="text-[#C2410C]">Questions.</span>
             </h2>
             <p className="text-sm sm:text-base text-[#475569] mt-2">
-              Everything you need to know about our fee structures, SLAs, and candidate advocacy guarantees.
+              Everything you need to know about our fee structures, SLAs, and candidate advocacy support.
             </p>
           </div>
 
@@ -973,7 +1051,7 @@ export const Services: React.FC = () => {
               },
               {
                 q: 'What if a placed contractor or direct hire is not the right fit?',
-                a: 'We provide a 30-day zero-risk talent replacement guarantee on contractor deployments and a 90-day retention guarantee on direct-hire executive searches. If a candidate leaves or fails to meet technical milestones, we provide an immediate replacement at zero additional fee.',
+                a: 'We provide a 30-day zero-risk talent replacement policy on contractor deployments and a 90-day retention replacement policy on direct-hire executive searches. If a candidate leaves or fails to meet technical milestones, we provide an immediate replacement at zero additional fee.',
               },
             ].map((faq, fIdx) => {
               const isOpen = openFaqIdx === fIdx;

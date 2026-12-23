@@ -2,9 +2,29 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { consultationSchema, ConsultationInput } from '@codex/shared';
-import { X, CheckCircle2, Loader2, Sparkles, Calendar, ShieldCheck } from 'lucide-react';
+import {
+  X,
+  CheckCircle2,
+  Calendar,
+  Phone,
+  User,
+  Mail,
+  Target,
+  Star,
+  CreditCard,
+  Briefcase,
+  Clock,
+  MessageSquare,
+} from 'lucide-react';
 import { api } from '../../services/api';
 import { siteConfig } from '../../config/site';
+import {
+  CodexFieldLabel,
+  CodexFormHeader,
+  CodexSubmitButton,
+  codexInputBaseClass,
+  codexInputErrorClass,
+} from './CodexFormPrimitives';
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -49,7 +69,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       try {
         refCode = sessionStorage.getItem('cx_referral_code') || '';
       } catch {}
-      await api.post('/leads', { ...values, referral_code: refCode });
+      const pageSource =
+        typeof window !== 'undefined' ? window.location.pathname || '/' : 'website_modal';
+      await api.post('/leads', { ...values, source: pageSource, referral_code: refCode });
       setIsSuccess(true);
       reset();
     } catch (err: any) {
@@ -58,37 +80,34 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col max-h-[92vh]">
-        {/* Header */}
-        <div className="bg-navy-900 text-white p-6 relative">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-semibold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" /> Free 30-Min Strategy Call
-          </div>
-          <h3 className="font-heading font-bold text-xl sm:text-2xl text-white">
-            Accelerate Your Technical Career
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
-            Speak directly with a senior talent advisor. Get a personalized profile roadmap and employer placement timeline.
-          </p>
-
-          <button
-            onClick={onClose}
-            className="absolute top-6 right-6 text-slate-400 hover:text-white p-1 rounded-xl transition-colors focus:outline-none"
-            aria-label="Close modal"
-          >
-            <X className="w-6 h-6" />
-          </button>
-        </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden flex flex-col max-h-[92vh]">
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-5 right-5 z-20 text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 p-1.5 rounded-xl transition-colors focus:outline-none cursor-pointer"
+          aria-label="Close modal"
+        >
+          <X className="w-5 h-5" />
+        </button>
 
         {/* Form Body */}
         <div className="p-6 sm:p-8 overflow-y-auto flex-1">
+          <CodexFormHeader
+            badgeIcon={Phone}
+            badgeText="Free 30-Min Strategy Call"
+            titleLead="Accelerate Your"
+            titleAccent="Technical Career"
+            subtitle="Speak directly with a senior talent advisor. Get a personalized profile roadmap and employer placement timeline."
+            cornerIcon={Briefcase}
+          />
+
           {isSuccess ? (
             <div className="py-8 text-center flex flex-col items-center">
-              <div className="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mb-4">
+              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
-              <h4 className="font-heading font-bold text-xl text-navy-900 mb-2">
+              <h4 className="font-heading font-bold text-xl text-[#0F172A] mb-2">
                 Consultation Request Confirmed!
               </h4>
               <p className="text-slate-600 text-sm max-w-md mx-auto mb-6">
@@ -99,7 +118,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   setIsSuccess(false);
                   onClose();
                 }}
-                className="bg-orange-500 hover:bg-orange-600 text-white font-heading font-semibold text-sm px-6 py-2.5 rounded-xl shadow-md transition-colors"
+                className="bg-gradient-to-r from-[#EA580C] to-[#F97316] hover:from-[#C2410C] hover:to-[#EA580C] text-white font-heading font-semibold text-sm px-6 py-2.5 rounded-xl shadow-md transition-colors cursor-pointer"
               >
                 Close Window
               </button>
@@ -117,16 +136,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                  Full Name *
-                </label>
+                <CodexFieldLabel icon={User} label="Full Name" required />
                 <input
                   type="text"
                   placeholder="e.g. Alex Chen"
                   {...register('name')}
-                  className={`w-full px-4 py-2.5 rounded-xl border text-sm text-navy-900 focus:outline-none focus:ring-2 ${
-                    errors.name ? 'border-red-500 focus:ring-red-200' : 'border-gray-200 focus:ring-orange-200'
-                  }`}
+                  className={errors.name ? codexInputErrorClass : codexInputBaseClass}
                 />
                 {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
               </div>
@@ -134,28 +149,22 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               {/* Email & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                    Email Address *
-                  </label>
+                  <CodexFieldLabel icon={Mail} label="Email Address" required />
                   <input
                     type="email"
                     placeholder="alex@example.com"
                     {...register('email')}
-                    className={`w-full px-4 py-2.5 rounded-xl border text-sm text-navy-900 focus:outline-none focus:ring-2 ${
-                      errors.email ? 'border-red-500 focus:ring-red-200' : 'border-gray-200 focus:ring-orange-200'
-                    }`}
+                    className={errors.email ? codexInputErrorClass : codexInputBaseClass}
                   />
                   {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                    Phone Number *
-                  </label>
+                  <CodexFieldLabel icon={Phone} label="Phone Number" required />
                   <div className="flex gap-2">
                     <select
                       {...register('country_code')}
-                      className="w-24 px-2 py-2.5 rounded-xl border border-gray-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                      className="w-28 px-2.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-[#0F172A] focus:outline-none focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-orange-500/15 transition-all"
                     >
                       <option value="+1">USA (+1)</option>
                       <option value="+91">IN (+91)</option>
@@ -166,9 +175,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       type="tel"
                       placeholder="555-0199"
                       {...register('phone')}
-                      className={`flex-1 px-4 py-2.5 rounded-xl border text-sm text-navy-900 focus:outline-none focus:ring-2 ${
-                        errors.phone ? 'border-red-500 focus:ring-red-200' : 'border-gray-200 focus:ring-orange-200'
-                      }`}
+                      className={`flex-1 ${errors.phone ? codexInputErrorClass : codexInputBaseClass}`}
                     />
                   </div>
                   {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>}
@@ -178,29 +185,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               {/* Current Role & Experience Level */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                    Current / Target Role *
-                  </label>
+                  <CodexFieldLabel icon={Target} label="Current / Target Role" required />
                   <input
                     type="text"
                     placeholder="e.g. Full Stack Developer"
                     {...register('current_role')}
-                    className={`w-full px-4 py-2.5 rounded-xl border text-sm text-navy-900 focus:outline-none focus:ring-2 ${
-                      errors.current_role ? 'border-red-500 focus:ring-red-200' : 'border-gray-200 focus:ring-orange-200'
-                    }`}
+                    className={errors.current_role ? codexInputErrorClass : codexInputBaseClass}
                   />
                   {errors.current_role && <p className="text-xs text-red-500 mt-1">{errors.current_role.message}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                    Experience Level *
-                  </label>
+                  <CodexFieldLabel icon={Star} label="Experience Level" required />
                   <select
                     {...register('experience_level')}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                    className={codexInputBaseClass}
                   >
-                    <option value="Fresh Graduate / Entry">Fresh Graduate / Entry (0-1 yrs)</option>
+                    <option value="Fresh Graduate / Entry">Fresh Graduate / Entry (0-1 y)</option>
                     <option value="1-3 years">Junior Developer (1-3 yrs)</option>
                     <option value="3-5 years">Mid-Level Engineer (3-5 yrs)</option>
                     <option value="5-8 years">Senior Specialist (5-8 yrs)</option>
@@ -213,12 +214,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               {/* Visa / Work Authorization & Service Interest */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                    Visa / Work Status *
-                  </label>
+                  <CodexFieldLabel icon={CreditCard} label="Visa / Work Status" required />
                   <select
                     {...register('visa_status')}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                    className={codexInputBaseClass}
                   >
                     <option value="US_CITIZEN_GC">US Citizen / Green Card</option>
                     <option value="F1">F-1 OPT / STEM OPT</option>
@@ -229,12 +228,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                    Service of Interest *
-                  </label>
+                  <CodexFieldLabel icon={Briefcase} label="Service of Interest" required />
                   <select
                     {...register('service_interest')}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                    className={codexInputBaseClass}
                   >
                     {siteConfig.services.map((s) => (
                       <option key={s.slug} value={s.slug}>
@@ -248,26 +245,22 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
               {/* Preferred Time & Note */}
               <div>
-                <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                  Preferred Consultation Timing
-                </label>
+                <CodexFieldLabel icon={Clock} label="Preferred Consultation Timing" />
                 <input
                   type="text"
                   placeholder="e.g. Weekday afternoons or ASAP"
                   {...register('preferred_datetime')}
-                  className="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                  className={codexInputBaseClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
-                  Questions or Career Goals (Optional)
-                </label>
+                <CodexFieldLabel icon={MessageSquare} label="Questions or Career Goals (Optional)" />
                 <textarea
                   rows={2}
                   placeholder="Tell us what role or compensation tier you are aiming for..."
                   {...register('message')}
-                  className="w-full px-4 py-2 rounded-xl border border-gray-200 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                  className={codexInputBaseClass}
                 />
               </div>
 
@@ -277,29 +270,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   type="checkbox"
                   id="modal-consent"
                   {...register('consent')}
-                  className="mt-1 w-4 h-4 text-orange-500 rounded border-gray-300 focus:ring-orange-500"
+                  className="mt-1 w-4 h-4 accent-[#2563EB] rounded border-slate-300 focus:ring-blue-500 cursor-pointer"
                 />
-                <label htmlFor="modal-consent" className="text-xs text-slate-500 leading-normal">
-                  I agree to the <a href="/privacy-policy" target="_blank" className="text-blue-600 underline">Privacy Policy</a> and consent to receive communication from Codex Tech-IT regarding career consultations.
+                <label htmlFor="modal-consent" className="text-xs text-slate-600 leading-normal cursor-pointer">
+                  I agree to the <a href="/privacy-policy" target="_blank" className="text-[#2563EB] underline font-medium">Privacy Policy</a> and consent to receive communication from Codex Tech-IT regarding career consultations.
                 </label>
               </div>
               {errors.consent && <p className="text-xs text-red-500">{errors.consent.message}</p>}
 
               {/* Submit CTA */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full mt-2 bg-orange-500 hover:bg-orange-600 text-white font-heading font-bold text-base py-3.5 rounded-xl shadow-elevated transition-transform active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    <span>Booking Consultation...</span>
-                  </>
-                ) : (
-                  <span>Confirm Free Consultation</span>
-                )}
-              </button>
+              <div className="pt-1">
+                <CodexSubmitButton
+                  isSubmitting={isSubmitting}
+                  loadingText="Booking Consultation..."
+                  label="Confirm Free Consultation"
+                  icon={Calendar}
+                />
+              </div>
             </form>
           )}
         </div>

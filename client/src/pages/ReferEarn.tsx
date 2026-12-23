@@ -23,10 +23,21 @@ import {
   Share2,
   ExternalLink,
   Info,
+  User,
+  Mail,
+  Phone,
+  Target,
 } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
 import { Button } from '../components/ui/Button';
 import { api } from '../services/api';
+import {
+  CodexFieldLabel,
+  CodexFormHeader,
+  CodexSubmitButton,
+  codexInputBaseClass,
+  codexInputErrorClass,
+} from '../components/forms/CodexFormPrimitives';
 
 const referralFormSchema = z.object({
   referrer_name: z.string().min(2, 'Your full name is required'),
@@ -555,8 +566,17 @@ export const ReferEarn: React.FC = () => {
               /* ZOD-VALIDATED REFERRAL FORM */
               <form
                 onSubmit={handleSubmit(onSubmit)}
-                className="p-6 sm:p-10 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 shadow-xs space-y-6"
+                className="p-6 sm:p-10 rounded-3xl bg-white border border-slate-200/80 shadow-xl space-y-6"
               >
+                <CodexFormHeader
+                  badgeIcon={Gift}
+                  badgeText="Refer & Earn $1,500"
+                  titleLead="Submit a"
+                  titleAccent="Candidate Referral"
+                  subtitle="Introduce qualified engineers to Codex Tech-IT and generate your personal referral tracking link."
+                  cornerIcon={Users}
+                />
+
                 {submitError && (
                   <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -576,16 +596,16 @@ export const ReferEarn: React.FC = () => {
 
                 {/* Section 1: Referrer Information */}
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 pb-2 border-b border-slate-200">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 pb-2 border-b border-slate-100">
                     1. Your Information (Referrer)
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                      <CodexFieldLabel icon={User} label="Your Full Name" required />
                       <input
                         type="text"
                         placeholder="John Doe"
-                        className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+                        className={errors.referrer_name ? codexInputErrorClass : codexInputBaseClass}
                         {...register('referrer_name')}
                       />
                       {errors.referrer_name && (
@@ -594,11 +614,11 @@ export const ReferEarn: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Your Email Address *</label>
+                      <CodexFieldLabel icon={Mail} label="Your Email Address" required />
                       <input
                         type="email"
                         placeholder="john@example.com"
-                        className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+                        className={errors.referrer_email ? codexInputErrorClass : codexInputBaseClass}
                         {...register('referrer_email')}
                       />
                       {errors.referrer_email && (
@@ -607,11 +627,11 @@ export const ReferEarn: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Your Phone Number *</label>
+                      <CodexFieldLabel icon={Phone} label="Your Phone Number" required />
                       <input
                         type="tel"
                         placeholder="+1 (555) 000-0000"
-                        className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+                        className={errors.referrer_phone ? codexInputErrorClass : codexInputBaseClass}
                         {...register('referrer_phone')}
                       />
                       {errors.referrer_phone && (
@@ -623,16 +643,16 @@ export const ReferEarn: React.FC = () => {
 
                 {/* Section 2: Candidate Information */}
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 pb-2 border-b border-slate-200">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 pb-2 border-b border-slate-100">
                     2. Candidate Information
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Candidate Full Name *</label>
+                      <CodexFieldLabel icon={User} label="Candidate Full Name" required />
                       <input
                         type="text"
                         placeholder="Jane Smith"
-                        className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+                        className={errors.referee_name ? codexInputErrorClass : codexInputBaseClass}
                         {...register('referee_name')}
                       />
                       {errors.referee_name && (
@@ -641,11 +661,11 @@ export const ReferEarn: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Candidate Email Address *</label>
+                      <CodexFieldLabel icon={Mail} label="Candidate Email Address" required />
                       <input
                         type="email"
                         placeholder="jane@domain.com"
-                        className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+                        className={errors.referee_email ? codexInputErrorClass : codexInputBaseClass}
                         {...register('referee_email')}
                       />
                       {errors.referee_email && (
@@ -654,11 +674,11 @@ export const ReferEarn: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Candidate Phone Number *</label>
+                      <CodexFieldLabel icon={Phone} label="Candidate Phone Number" required />
                       <input
                         type="tel"
                         placeholder="+1 (555) 123-4567"
-                        className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+                        className={errors.referee_phone ? codexInputErrorClass : codexInputBaseClass}
                         {...register('referee_phone')}
                       />
                       {errors.referee_phone && (
@@ -667,11 +687,11 @@ export const ReferEarn: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Target Role or Tech Stack *</label>
+                      <CodexFieldLabel icon={Target} label="Target Role or Tech Stack" required />
                       <input
                         type="text"
                         placeholder="e.g. Java Microservices, AWS DevOps, Data Engineer"
-                        className="w-full text-xs p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+                        className={errors.role_skill ? codexInputErrorClass : codexInputBaseClass}
                         {...register('role_skill')}
                       />
                       {errors.role_skill && (
@@ -686,7 +706,7 @@ export const ReferEarn: React.FC = () => {
                   <label className="flex items-start gap-2.5 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="mt-0.5 rounded border-slate-300 text-orange-600 focus:ring-orange-500"
+                      className="mt-0.5 w-4 h-4 accent-[#2563EB] rounded border-slate-300 focus:ring-blue-500"
                       {...register('consent')}
                     />
                     <span className="text-xs text-slate-600 leading-normal">
@@ -699,25 +719,12 @@ export const ReferEarn: React.FC = () => {
                 </div>
 
                 <div className="pt-2">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    disabled={isSubmitting}
-                    className="w-full justify-center shadow-xs"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                        <span>Generating Referral Code...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Submit Referral & Generate Code</span>
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                      </>
-                    )}
-                  </Button>
+                  <CodexSubmitButton
+                    isSubmitting={isSubmitting}
+                    loadingText="Generating Referral Code..."
+                    label="Submit Referral & Generate Code"
+                    icon={Gift}
+                  />
                 </div>
               </form>
             )}

@@ -293,6 +293,7 @@ export const AdminDashboard: React.FC = () => {
                         <th className="pb-3">Contact</th>
                         <th className="pb-3">Service Interest</th>
                         <th className="pb-3">Visa Status</th>
+                        <th className="pb-3">Submitted From</th>
                         <th className="pb-3">Status</th>
                         <th className="pb-3">Date</th>
                       </tr>
@@ -307,6 +308,11 @@ export const AdminDashboard: React.FC = () => {
                           </td>
                           <td className="py-3 font-semibold text-blue-600">{lead.service_interest || 'General'}</td>
                           <td className="py-3 text-slate-500">{lead.visa_status || 'N/A'}</td>
+                          <td className="py-3">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px] font-semibold border border-slate-200">
+                              {lead.source === '/' ? 'Home (/)' : lead.source || 'website'}
+                            </span>
+                          </td>
                           <td className="py-3">
                             <span
                               className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Plus, Edit, Trash2, Check, X, Loader2, RefreshCw, Search,
   Eye, CheckCircle2, AlertCircle, ToggleLeft, ToggleRight, Briefcase,
-  HelpCircle, MessageSquareQuote, Award, BookOpen
+  HelpCircle, MessageSquareQuote, Award, BookOpen, ExternalLink
 } from 'lucide-react';
 import { SEO } from '../../components/ui/SEO';
 import { Button } from '../../components/ui/Button';
@@ -24,6 +24,25 @@ export const AdminContent: React.FC = () => {
   const [editingItem, setEditingItem] = useState<any | null>(null);
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [savedNotice, setSavedNotice] = useState<{ message: string; url: string } | null>(null);
+
+  const getPublicRecordUrl = (currentModel: ContentModel, item: any): string => {
+    switch (currentModel) {
+      case 'jobs':
+        return item?.slug ? `/careers/${item.slug}` : '/careers';
+      case 'stories':
+        return item?.slug ? `/success-stories/${item.slug}` : '/success-stories';
+      case 'live-placements':
+        return '/#recent-placements';
+      case 'faqs':
+        return '/faq';
+      case 'testimonials':
+        return '/#reviews-section';
+      case 'posts':
+      default:
+        return item?.slug ? `/blog/${item.slug}` : '/blog';
+    }
+  };
 
   // Dynamic Form Data
   const [formData, setFormData] = useState<Record<string, any>>({});
@@ -150,14 +169,24 @@ export const AdminContent: React.FC = () => {
       if (modalMode === 'create') {
         const res = await api.post(`/admin/${model}`, formData);
         if (res.data?.success && res.data?.data) {
-          setItems((prev) => [res.data.data, ...prev]);
+          const created = res.data.data;
+          setItems((prev) => [created, ...prev]);
           setIsModalOpen(false);
+          setSavedNotice({
+            message: `Record "${created.title || created.name || created.question || created.role || '#' + created.id}" created and published.`,
+            url: getPublicRecordUrl(model, created),
+          });
         }
       } else if (modalMode === 'edit' && editingItem) {
         const res = await api.put(`/admin/${model}/${editingItem.id}`, formData);
         if (res.data?.success && res.data?.data) {
-          setItems((prev) => prev.map((i) => (i.id === editingItem.id ? res.data.data : i)));
+          const updated = res.data.data;
+          setItems((prev) => prev.map((i) => (i.id === editingItem.id ? updated : i)));
           setIsModalOpen(false);
+          setSavedNotice({
+            message: `Record "${updated.title || updated.name || updated.question || updated.role || '#' + updated.id}" updated on website.`,
+            url: getPublicRecordUrl(model, updated),
+          });
         }
       }
     } catch (err: any) {
@@ -195,6 +224,7 @@ export const AdminContent: React.FC = () => {
             onClick={() => {
               setModel(m.key);
               setSearchTerm('');
+              setSavedNotice(null);
             }}
             className={`px-4 py-2 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer ${
               model === m.key
@@ -248,6 +278,35 @@ export const AdminContent: React.FC = () => {
               className="w-full pl-10 pr-4 py-2 rounded-xl text-xs text-navy-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-200 bg-white"
             />
           </div>
+
+          {/* Saved Confirmation Banner with Direct View on Website Link */}
+          {savedNotice && (
+            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+              <div className="flex items-center gap-2.5 text-xs font-semibold">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{savedNotice.message}</span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={savedNotice.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-2xs"
+                >
+                  <span>View on Website</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSavedNotice(null)}
+                  className="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-100 transition-colors cursor-pointer"
+                  aria-label="Dismiss notice"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Content Table */}
           <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
@@ -304,21 +363,33 @@ export const AdminContent: React.FC = () => {
                               {isLive ? 'Live / Active' : 'Draft / Inactive'}
                             </button>
                           </td>
-                          <td className="py-3 px-4 text-right space-x-1.5">
-                            <button
-                              onClick={() => handleOpenEdit(item)}
-                              className="p-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors cursor-pointer"
-                              title="Edit Item"
-                            >
-                              <Edit className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              onClick={() => handleDelete(item.id)}
-                              className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
-                              title="Delete Item"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                          <td className="py-3 px-4 text-right">
+                            <div className="inline-flex items-center justify-end gap-1.5">
+                              <a
+                                href={getPublicRecordUrl(model, item)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80 text-[11px] font-bold transition-colors"
+                                title="View on Website"
+                              >
+                                <ExternalLink className="w-3 h-3" />
+                                <span>View on Website</span>
+                              </a>
+                              <button
+                                onClick={() => handleOpenEdit(item)}
+                                className="p-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors cursor-pointer"
+                                title="Edit Item"
+                              >
+                                <Edit className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => handleDelete(item.id)}
+                                className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
+                                title="Delete Item"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       );
@@ -640,32 +711,45 @@ export const AdminContent: React.FC = () => {
                     </>
                   )}
 
-                  <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => setIsModalOpen(false)}
-                    >
-                      Cancel
-                    </Button>
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="sm"
-                      className="gap-2 cursor-pointer"
-                      disabled={formSubmitting}
-                    >
-                      {formSubmitting ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" /> Saving...
-                        </>
-                      ) : (
-                        <>
-                          <Check className="w-4 h-4" /> Save Record
-                        </>
-                      )}
-                    </Button>
+                  <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                    {modalMode === 'edit' && editingItem ? (
+                      <a
+                        href={getPublicRecordUrl(model, editingItem)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>View on Website</span>
+                      </a>
+                    ) : <span />}
+                    <div className="flex items-center gap-3">
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => setIsModalOpen(false)}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        size="sm"
+                        className="gap-2 cursor-pointer"
+                        disabled={formSubmitting}
+                      >
+                        {formSubmitting ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin" /> Saving...
+                          </>
+                        ) : (
+                          <>
+                            <Check className="w-4 h-4" /> Save Record
+                          </>
+                        )}
+                      </Button>
+                    </div>
                   </div>
                 </form>
               </div>

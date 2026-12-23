@@ -8,8 +8,13 @@ import {
   ChevronDown,
   Sparkles,
   ArrowRight,
-  Loader2,
   Calendar,
+  Loader2,
+  User,
+  Mail,
+  Phone,
+  MessageSquare,
+  GraduationCap,
 } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
@@ -17,6 +22,12 @@ import { Button } from '../components/ui/Button';
 import { PageHero } from '../components/layout/PageHero';
 import { CourseSnapshotVisual } from '../components/hero-visuals/courses/CourseSnapshotVisual';
 import { api } from '../services/api';
+import {
+  CodexFieldLabel,
+  CodexFormHeader,
+  CodexSubmitButton,
+  codexInputBaseClass,
+} from '../components/forms/CodexFormPrimitives';
 
 export const CourseDetail: React.FC = () => {
   const { course: slug } = useParams<{ course: string }>();
@@ -234,17 +245,20 @@ export const CourseDetail: React.FC = () => {
 
             {/* Right 4 Columns: Sticky Enrollment Card */}
             <div className="lg:col-span-4">
-              <div id="enroll-form" className="sticky top-28 p-6 sm:p-7 rounded-3xl bg-white border border-gray-200 shadow-xl">
-                <h3 className="font-heading font-bold text-lg text-navy-900 mb-1">Enroll in this Track</h3>
-                <p className="text-xs text-slate-500 mb-6">
-                  Reserve your seat for upcoming live batches. Flexible 0% interest monthly installments available.
-                </p>
+              <div id="enroll-form" className="sticky top-28 p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/80 shadow-xl">
+                <CodexFormHeader
+                  badgeIcon={GraduationCap}
+                  badgeText="Live Cohort Seat"
+                  titleLead="Enroll in"
+                  titleAccent="this Track"
+                  subtitle="Reserve your seat for upcoming live batches. Flexible 0% interest monthly installments available."
+                />
 
                 {enrollSuccess ? (
-                  <div className="p-5 rounded-2xl bg-green-50 text-green-800 text-center">
-                    <CheckCircle2 className="w-10 h-10 text-green-600 mx-auto mb-2" />
+                  <div className="p-5 rounded-2xl bg-emerald-50 text-emerald-800 text-center">
+                    <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-2" />
                     <h4 className="font-bold text-sm mb-1">Seat Reserved!</h4>
-                    <p className="text-xs leading-relaxed text-green-700">
+                    <p className="text-xs leading-relaxed text-emerald-700">
                       Our training coordinator has logged your application and will email batch timings and syllabus details.
                     </p>
                   </div>
@@ -257,47 +271,47 @@ export const CourseDetail: React.FC = () => {
                     )}
 
                     <div>
-                      <label className="block font-bold text-navy-900 mb-1 uppercase tracking-wider text-[10px]">Full Name *</label>
+                      <CodexFieldLabel icon={User} label="Full Name" required />
                       <input
                         type="text"
                         required
                         placeholder="e.g. Swetha Kumar"
                         value={enrollName}
                         onChange={(e) => setEnrollName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       />
                     </div>
 
                     <div>
-                      <label className="block font-bold text-navy-900 mb-1 uppercase tracking-wider text-[10px]">Email Address *</label>
+                      <CodexFieldLabel icon={Mail} label="Email Address" required />
                       <input
                         type="email"
                         required
                         placeholder="swetha@example.com"
                         value={enrollEmail}
                         onChange={(e) => setEnrollEmail(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       />
                     </div>
 
                     <div>
-                      <label className="block font-bold text-navy-900 mb-1 uppercase tracking-wider text-[10px]">Phone Number *</label>
+                      <CodexFieldLabel icon={Phone} label="Phone Number" required />
                       <input
                         type="tel"
                         required
                         placeholder="+1 (555) 019-2834"
                         value={enrollPhone}
                         onChange={(e) => setEnrollPhone(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       />
                     </div>
 
                     <div>
-                      <label className="block font-bold text-navy-900 mb-1 uppercase tracking-wider text-[10px]">Batch Preference *</label>
+                      <CodexFieldLabel icon={Calendar} label="Batch Preference" required />
                       <select
                         value={batchPref}
                         onChange={(e) => setBatchPref(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       >
                         <option value="Weekday Evening Batch (Online Live)">Weekday Evening Batch (Online Live)</option>
                         <option value="Weekend Intensive Batch (Online Live)">Weekend Intensive Batch (Online Live)</option>
@@ -306,23 +320,22 @@ export const CourseDetail: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block font-bold text-navy-900 mb-1 uppercase tracking-wider text-[10px]">Questions or Background</label>
+                      <CodexFieldLabel icon={MessageSquare} label="Questions or Background" />
                       <textarea
                         rows={2}
                         placeholder="Mention your prior programming exposure..."
                         value={enrollMsg}
                         onChange={(e) => setEnrollMsg(e.target.value)}
-                        className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       />
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={enrolling}
-                      className="w-full bg-orange-500 hover:bg-orange-600 text-white font-heading font-bold text-sm py-3 rounded-xl shadow-elevated transition-transform active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer mt-1"
-                    >
-                      {enrolling ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Submit Enrollment Application</span>}
-                    </button>
+                    <CodexSubmitButton
+                      isSubmitting={enrolling}
+                      loadingText="Reserving Seat..."
+                      label="Submit Enrollment Application"
+                      icon={GraduationCap}
+                    />
                     <p className="text-[10px] text-slate-400 text-center">
                       100% money-back guarantee within the first 7 days of training.
                     </p>

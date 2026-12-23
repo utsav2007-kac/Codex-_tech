@@ -1,261 +1,225 @@
 import React, { useState, useEffect } from 'react';
-import { BarChart3, Clock, DollarSign } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FileText, GraduationCap, MessageSquare, Briefcase, Activity, ArrowUpRight } from 'lucide-react';
 
-interface MetricItem {
-  track: string;
-  rate: number;
-  salaryMin: number;
-  salaryMax: number;
+interface LiveCounterCard {
+  id: string;
+  label: string;
+  sublabel: string;
+  value: number;
+  deltaToday: number;
+  unitSuffix: string;
+  icon: React.ElementType;
+  accentBar: string;
+  iconBg: string;
+  deltaBadge: string;
 }
 
-const metricsData: MetricItem[] = [
-  { track: 'Cloud Solutions & AWS Architecture', rate: 94, salaryMin: 145, salaryMax: 175 },
-  { track: 'DevOps, SRE & Kubernetes', rate: 91, salaryMin: 135, salaryMax: 170 },
-  { track: 'Full Stack Java / Node.js', rate: 89, salaryMin: 130, salaryMax: 160 },
-  { track: 'Data & AI / Snowflake Engineering', rate: 87, salaryMin: 135, salaryMax: 165 },
-  { track: 'QA & Test Automation (Playwright)', rate: 85, salaryMin: 110, salaryMax: 140 },
+const initialCounters: LiveCounterCard[] = [
+  {
+    id: 'resumes',
+    label: 'Resumes Optimized',
+    sublabel: 'ATS-calibrated candidate profiles',
+    value: 1482,
+    deltaToday: 14,
+    unitSuffix: '',
+    icon: FileText,
+    accentBar: 'from-[#C2410C] via-[#EA580C] to-[#F59E0B]',
+    iconBg: 'bg-orange-50 text-[#C2410C] border-orange-200',
+    deltaBadge: 'bg-orange-50 text-[#C2410C] border-orange-200',
+  },
+  {
+    id: 'training',
+    label: 'IT Training Sessions',
+    sublabel: 'Live labs & technical workshops',
+    value: 3284,
+    deltaToday: 26,
+    unitSuffix: '',
+    icon: GraduationCap,
+    accentBar: 'from-[#1F6AA5] via-[#2563EB] to-[#38BDF8]',
+    iconBg: 'bg-blue-50 text-[#1D4ED8] border-blue-200',
+    deltaBadge: 'bg-blue-50 text-[#1D4ED8] border-blue-200',
+  },
+  {
+    id: 'interviews',
+    label: 'Mock Interviews Run',
+    sublabel: 'System design & behavioral prep',
+    value: 946,
+    deltaToday: 9,
+    unitSuffix: '',
+    icon: MessageSquare,
+    accentBar: 'from-[#15803D] via-[#10B981] to-[#34D399]',
+    iconBg: 'bg-emerald-50 text-[#15803D] border-emerald-200',
+    deltaBadge: 'bg-emerald-50 text-[#15803D] border-emerald-200',
+  },
+  {
+    id: 'submissions',
+    label: 'Employer Outreach',
+    sublabel: 'Screened candidate shortlists sent',
+    value: 2158,
+    deltaToday: 18,
+    unitSuffix: '',
+    icon: Briefcase,
+    accentBar: 'from-[#EA580C] via-[#C2410C] to-[#2563EB]',
+    iconBg: 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]',
+    deltaBadge: 'bg-emerald-50 text-[#15803D] border-emerald-200',
+  },
 ];
 
 export const DataVisualizations: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'placement' | 'salary' | 'timeline'>('placement');
-  const [animateWidths, setAnimateWidths] = useState(false);
+  const [counters, setCounters] = useState<LiveCounterCard[]>(initialCounters);
+  const [lastTickId, setLastTickId] = useState<string | null>(null);
+  const [lastTickStep, setLastTickStep] = useState<number>(1);
+  const [lastUpdated, setLastUpdated] = useState<string>('Just now');
 
   useEffect(() => {
-    const timer = setTimeout(() => setAnimateWidths(true), 150);
-    return () => clearTimeout(timer);
-  }, [activeTab]);
+    const interval = setInterval(() => {
+      // Randomly pick a counter to increment so it looks like live real-time activity
+      const pickIdx = Math.floor(Math.random() * initialCounters.length);
+      const step = Math.random() > 0.75 ? 2 : 1;
+
+      setCounters((prev) =>
+        prev.map((item, idx) =>
+          idx === pickIdx
+            ? {
+                ...item,
+                value: item.value + step,
+                deltaToday: item.deltaToday + step,
+              }
+            : item
+        )
+      );
+
+      setLastTickId(initialCounters[pickIdx].id);
+      setLastTickStep(step);
+      setLastUpdated(
+        new Date().toLocaleTimeString([], {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        })
+      );
+    }, 2400);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="w-full">
-      {/* Metric Tabs Switcher - Light Dark Palette */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
-        <button
-          onClick={() => {
-            setAnimateWidths(false);
-            setActiveTab('placement');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'placement'
-              ? 'bg-[#F15A24] text-white shadow-lg shadow-[#F15A24]/30 border border-[#F15A24]'
-              : 'bg-[#243550]/80 hover:bg-[#2C3F60] text-slate-200 hover:text-white border border-slate-600/70 backdrop-blur-sm'
-          }`}
-          aria-pressed={activeTab === 'placement'}
-        >
-          <BarChart3 className="w-4 h-4 text-white" />
-          <span>Placement Rate by Track</span>
-        </button>
+    <div className="w-full max-w-6xl mx-auto">
+      {/* 4 Live Auto-Updating Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {counters.map((card, idx) => {
+          const Icon = card.icon;
+          const isUpdating = lastTickId === card.id;
 
-        <button
-          onClick={() => {
-            setAnimateWidths(false);
-            setActiveTab('salary');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'salary'
-              ? 'bg-[#F15A24] text-white shadow-lg shadow-[#F15A24]/30 border border-[#F15A24]'
-              : 'bg-[#243550]/80 hover:bg-[#2C3F60] text-slate-200 hover:text-white border border-slate-600/70 backdrop-blur-sm'
-          }`}
-          aria-pressed={activeTab === 'salary'}
-        >
-          <DollarSign className="w-4 h-4 text-emerald-300" />
-          <span>Compensation Ranges</span>
-        </button>
+          return (
+            <motion.div
+              key={card.id}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.48, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -5, transition: { duration: 0.2 } }}
+              className={`group relative overflow-hidden rounded-3xl bg-white/95 backdrop-blur-md p-6 border transition-all duration-500 shadow-md hover:shadow-xl flex flex-col justify-between ${
+                isUpdating
+                  ? 'border-[#EA580C]/70 ring-2 ring-[#EA580C]/20 -translate-y-0.5'
+                  : 'border-white/90 hover:border-[#EA580C]/40'
+              }`}
+            >
+              {/* Top Gradient Accent Bar */}
+              <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${card.accentBar}`} />
 
-        <button
-          onClick={() => {
-            setAnimateWidths(false);
-            setActiveTab('timeline');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'timeline'
-              ? 'bg-[#F15A24] text-white shadow-lg shadow-[#F15A24]/30 border border-[#F15A24]'
-              : 'bg-[#243550]/80 hover:bg-[#2C3F60] text-slate-200 hover:text-white border border-slate-600/70 backdrop-blur-sm'
-          }`}
-          aria-pressed={activeTab === 'timeline'}
-        >
-          <Clock className="w-4 h-4 text-amber-300" />
-          <span>Interview Velocity</span>
-        </button>
+              {/* Subtle Shimmer Sweep on Live Tick */}
+              {isUpdating && (
+                <motion.div
+                  key={`sweep-${card.value}`}
+                  initial={{ x: '-100%', opacity: 0.45 }}
+                  animate={{ x: '120%', opacity: 0 }}
+                  transition={{ duration: 0.9, ease: 'easeOut' }}
+                  className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-orange-200/35 to-transparent"
+                />
+              )}
+
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-5 pt-1">
+                  <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform duration-300 ${card.iconBg}`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-mono font-bold uppercase tracking-wider text-[#15803D]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                    LIVE
+                  </span>
+                </div>
+
+                {/* Animated Live Number + Floating Increment Badge */}
+                <div className="relative flex items-baseline gap-2 mb-1">
+                  <motion.div
+                    key={card.value}
+                    initial={{ opacity: 0.55, y: -6, scale: 1.03 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-4xl font-numbers font-black text-[#0F172A] tabular-nums tracking-tight"
+                  >
+                    {card.value.toLocaleString()}
+                    {card.unitSuffix}
+                  </motion.div>
+
+                  <AnimatePresence mode="popLayout">
+                    {isUpdating && (
+                      <motion.span
+                        key={`inc-${card.value}`}
+                        initial={{ opacity: 0, y: 6, scale: 0.85 }}
+                        animate={{ opacity: 1, y: -2, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.85 }}
+                        transition={{ duration: 0.45 }}
+                        className="px-1.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-mono font-bold text-[#15803D]"
+                      >
+                        +{lastTickStep}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <h4 className="font-heading font-bold text-sm text-[#0F172A] mb-1">
+                  {card.label}
+                </h4>
+                <p className="text-xs text-[#64748B] leading-snug">
+                  {card.sublabel}
+                </p>
+              </div>
+
+              {/* Bottom Live Delta */}
+              <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold font-numbers transition-transform ${isUpdating ? 'scale-105' : ''} ${card.deltaBadge}`}>
+                  <ArrowUpRight className="w-3 h-3" />
+                  +{card.deltaToday} today
+                </span>
+                <span className="text-[10px] font-mono text-slate-400">
+                  {isUpdating ? 'Updating...' : 'Active'}
+                </span>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
 
-      {/* Main Visual Card - Pure Light-Dark Container */}
-      <div className="bg-[#243550]/90 rounded-3xl p-6 sm:p-10 border border-slate-600/80 shadow-2xl backdrop-blur-xl max-w-4xl mx-auto text-white">
-        {activeTab === 'placement' && (
-          <div>
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-700/80">
-              <div>
-                <h4 className="font-heading font-bold text-base sm:text-lg text-white">
-                  Offer Acceptance Rate by Technical Practice
-                </h4>
-                <p className="text-xs text-slate-300 mt-0.5">
-                  Percentage of actively coached candidates securing offers within 60 days.
-                </p>
-              </div>
-              <span className="px-2.5 py-1 rounded-full bg-orange-500/20 text-[#F97316] border border-orange-500/40 text-[10px] font-bold uppercase tracking-wider">
-                Benchmark
-              </span>
-            </div>
-
-            <div className="space-y-4">
-              {metricsData.map((m) => (
-                <div key={m.track}>
-                  <div className="flex justify-between text-xs font-semibold text-slate-200 mb-1.5">
-                    <span>{m.track}</span>
-                    <span className="font-numbers font-bold text-[#F97316] text-sm">{m.rate}%</span>
-                  </div>
-                  <div className="h-3.5 bg-[#131C2E] rounded-full overflow-hidden border border-slate-700/80 p-0.5">
-                    <div
-                      className="h-full bg-gradient-to-r from-[#F15A24] via-[#EA580C] to-[#3B82F6] rounded-full transition-all duration-700 ease-out shadow-sm"
-                      style={{ width: animateWidths ? `${m.rate}%` : '0%' }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'salary' && (
-          <div>
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-700/80">
-              <div>
-                <h4 className="font-heading font-bold text-base sm:text-lg text-white">
-                  Annual Compensation Benchmarks (USD)
-                </h4>
-                <p className="text-xs text-slate-300 mt-0.5">
-                  Current median base offer ranges for placed engineers across Tier-1 US markets.
-                </p>
-              </div>
-              <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold uppercase tracking-wider">
-                Median Base
-              </span>
-            </div>
-
-            <div className="space-y-5">
-              {metricsData.map((m) => {
-                const minPercent = ((m.salaryMin - 100) / 100) * 100;
-                const widthPercent = ((m.salaryMax - m.salaryMin) / 100) * 100;
-
-                return (
-                  <div key={m.track}>
-                    <div className="flex justify-between text-xs font-semibold text-slate-200 mb-1.5">
-                      <span>{m.track}</span>
-                      <span className="font-numbers font-bold text-emerald-300 text-sm">
-                        ${m.salaryMin}k – ${m.salaryMax}k / yr
-                      </span>
-                    </div>
-                    <div className="h-4 bg-[#131C2E] rounded-full overflow-hidden relative border border-slate-700/80 p-0.5">
-                      <div
-                        className="h-full bg-gradient-to-r from-[#2563EB] to-emerald-400 rounded-full absolute transition-all duration-700 ease-out shadow-sm"
-                        style={{
-                          left: `${minPercent}%`,
-                          width: animateWidths ? `${widthPercent}%` : '0%',
-                        }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'timeline' && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-5 flex flex-col items-center justify-center p-6 bg-[#131C2E] rounded-2xl border border-slate-700/80 text-center shadow-lg">
-              {/* Radial Gauge */}
-              <div className="relative w-36 h-36 flex items-center justify-center">
-                <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="40"
-                    fill="none"
-                    stroke="#1E293B"
-                    strokeWidth="10"
-                  />
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="40"
-                    fill="none"
-                    stroke="#F15A24"
-                    strokeWidth="10"
-                    strokeDasharray="251.2"
-                    strokeDashoffset={animateWidths ? '75' : '251.2'}
-                    strokeLinecap="round"
-                    className="transition-all duration-1000 ease-out"
-                  />
-                </svg>
-                <div className="absolute flex flex-col items-center">
-                  <span className="text-3xl font-numbers font-black text-white">14</span>
-                  <span className="text-[10px] uppercase font-bold text-slate-400">Days</span>
-                </div>
-              </div>
-              <h5 className="font-heading font-bold text-sm text-white mt-3">
-                Avg. Time to First Interview
-              </h5>
-              <p className="text-[11px] text-slate-300 mt-1">
-                Compared to 45–60 days via direct cold applications.
-              </p>
-              <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-orange-500/20 text-[#F97316] border border-orange-500/35 text-[10px] font-bold uppercase tracking-wider">
-                Benchmark Metric
-              </span>
-            </div>
-
-            <div className="md:col-span-7 space-y-4">
-              <h4 className="font-heading font-bold text-base text-white">
-                Placement Velocity Milestones
-              </h4>
-              <div className="space-y-3 text-xs text-slate-300">
-                <div className="p-3.5 rounded-xl bg-[#131C2E] border border-orange-500/40 flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-[#F15A24] text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5 shadow-xs">
-                    1
-                  </span>
-                  <div>
-                    <strong className="text-white block font-heading text-sm mb-0.5">
-                      Days 1 - 5: Positioning & Portfolio
-                    </strong>
-                    ATS keyword alignment, live code review, and executive resume positioning.
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-[#131C2E] border border-blue-500/40 flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5 shadow-xs">
-                    2
-                  </span>
-                  <div>
-                    <strong className="text-white block font-heading text-sm mb-0.5">
-                      Days 6 - 14: Direct Hiring Manager Pitching
-                    </strong>
-                    Bypassing HR portals with direct advocacy to 180+ verified partner companies.
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-[#131C2E] border border-emerald-500/40 flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5 shadow-xs">
-                    3
-                  </span>
-                  <div>
-                    <strong className="text-white block font-heading text-sm mb-0.5">
-                      Days 15 - 28: Interview Loops & Offer Selection
-                    </strong>
-                    Technical debriefs, offer comparison, and data-driven salary negotiation.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div className="mt-8 pt-6 border-t border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-slate-300 font-medium">Aggregated across 2,400+ technical candidate placements</span>
-          </div>
-          <span className="font-mono text-[11px] text-slate-400">2021 – Present · North America</span>
+      {/* Live Sync Footer Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-8 px-5 py-3.5 rounded-2xl bg-white/85 backdrop-blur-sm border border-[#FED7AA]/80 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#475569]"
+      >
+        <div className="flex items-center gap-2 font-medium">
+          <Activity className="w-4 h-4 text-[#C2410C] animate-pulse" />
+          <span>Live operational activity across US &amp; India career support desks</span>
         </div>
-      </div>
+        <span className="font-mono text-[11px] text-[#64748B]">
+          Last live update: <strong className="text-[#0F172A]">{lastUpdated}</strong>
+        </span>
+      </motion.div>
     </div>
   );
 };

@@ -17,8 +17,11 @@ import {
   X,
   UploadCloud,
   FileText,
-  Loader2,
   AlertCircle,
+  User,
+  Mail,
+  Phone,
+  CreditCard,
 } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
@@ -28,6 +31,12 @@ import { Scroll3DSection } from '../components/motion/Scroll3DSection';
 import { Scroll3DCard } from '../components/motion/Scroll3DCard';
 import { SectionReveal } from '../components/motion/SectionReveal';
 import { api } from '../services/api';
+import {
+  CodexFieldLabel,
+  CodexFormHeader,
+  CodexSubmitButton,
+  codexInputBaseClass,
+} from '../components/forms/CodexFormPrimitives';
 
 interface JobListing {
   id: string;
@@ -639,73 +648,69 @@ export const Careers: React.FC = () => {
               </div>
             ) : (
               <div>
-                <div className="mb-6">
-                  <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 text-[10px] font-bold uppercase tracking-wider">
-                    Fast-Track Application
-                  </span>
-                  <h3 className="text-xl font-heading font-bold text-navy-900 mt-2">
-                    {activeJobForModal.title}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-1">
-                    {activeJobForModal.department} · {activeJobForModal.location} · {activeJobForModal.salary}
-                  </p>
-                </div>
+                <CodexFormHeader
+                  badgeIcon={Briefcase}
+                  badgeText="Fast-Track Application"
+                  titleLead="Apply for"
+                  titleAccent={activeJobForModal.title}
+                  subtitle={`${activeJobForModal.department} · ${activeJobForModal.location} · ${activeJobForModal.salary}`}
+                />
 
                 <form onSubmit={handleApplySubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 mb-1">Full Name *</label>
+                    <CodexFieldLabel icon={User} label="Full Name" required />
                     <input
                       type="text"
                       required
                       placeholder="e.g. Alex Morgan"
                       value={applicantName}
                       onChange={(e) => setApplicantName(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                      className={codexInputBaseClass}
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 mb-1">Email Address *</label>
+                      <CodexFieldLabel icon={Mail} label="Email Address" required />
                       <input
                         type="email"
                         required
                         placeholder="alex@domain.com"
                         value={applicantEmail}
                         onChange={(e) => setApplicantEmail(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 mb-1">Phone Number *</label>
+                      <CodexFieldLabel icon={Phone} label="Phone Number" required />
                       <input
                         type="tel"
                         required
                         placeholder="+1 (555) 000-0000"
                         value={applicantPhone}
                         onChange={(e) => setApplicantPhone(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 mb-1">LinkedIn or GitHub Profile</label>
+                      <CodexFieldLabel icon={Globe} label="LinkedIn or GitHub Profile" />
                       <input
                         type="url"
                         placeholder="https://linkedin.com/in/..."
                         value={applicantLinkedIn}
                         onChange={(e) => setApplicantLinkedIn(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 mb-1">Visa / Work Authorization</label>
+                      <CodexFieldLabel icon={CreditCard} label="Visa / Work Authorization" />
                       <select
                         value={applicantVisa}
                         onChange={(e) => setApplicantVisa(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm text-navy-900 bg-white focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={codexInputBaseClass}
                       >
                         <option value="US_CITIZEN_GC">US Citizen / Permanent Resident</option>
                         <option value="H1B">H-1B Visa (Transfer Eligible)</option>
@@ -717,7 +722,7 @@ export const Careers: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 mb-1">Upload Resume (PDF, DOCX) *</label>
+                    <CodexFieldLabel icon={FileText} label="Upload Resume (PDF, DOCX)" required />
                     <div
                       onClick={() => fileInputRef.current?.click()}
                       onDragOver={(e) => e.preventDefault()}
@@ -728,7 +733,7 @@ export const Careers: React.FC = () => {
                           setSubmitError(null);
                         }
                       }}
-                      className="border-2 border-dashed border-gray-200 hover:border-orange-400 rounded-2xl p-5 text-center cursor-pointer transition-colors bg-gray-50/50 hover:bg-orange-50/10 flex flex-col items-center justify-center group"
+                      className="border-2 border-dashed border-slate-200 hover:border-[#EA580C] rounded-2xl p-5 text-center cursor-pointer transition-colors bg-[#F8FAFC] hover:bg-orange-50/20 flex flex-col items-center justify-center group"
                     >
                       <input
                         ref={fileInputRef}
@@ -743,10 +748,10 @@ export const Careers: React.FC = () => {
                         className="hidden"
                         id="resume-file-input"
                       />
-                      <UploadCloud className="w-8 h-8 text-orange-500 mb-2 group-hover:scale-110 transition-transform pointer-events-none" />
-                      <span className="text-xs font-bold text-navy-900 pointer-events-none">
+                      <UploadCloud className="w-8 h-8 text-[#EA580C] mb-2 group-hover:scale-110 transition-transform pointer-events-none" />
+                      <span className="text-xs font-bold text-[#0F172A] pointer-events-none">
                         {applicantFile ? (
-                          <span className="text-orange-600 font-extrabold flex items-center gap-1.5">
+                          <span className="text-[#C2410C] font-extrabold flex items-center gap-1.5">
                             <FileText className="w-3.5 h-3.5" />
                             {applicantFile.name} ({(applicantFile.size / 1024).toFixed(0)} KB)
                           </span>
@@ -768,22 +773,14 @@ export const Careers: React.FC = () => {
                   </div>
 
                   <div className="pt-2">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-bold text-sm transition-all shadow-md shadow-orange-500/25 cursor-pointer flex items-center justify-center gap-2"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Submitting Application to Database...</span>
-                        </>
-                      ) : (
-                        <span>Submit Application to Codex Tech-IT</span>
-                      )}
-                    </button>
+                    <CodexSubmitButton
+                      isSubmitting={isSubmitting}
+                      loadingText="Submitting Application..."
+                      label="Submit Application to Codex Tech-IT"
+                      icon={Briefcase}
+                    />
                     <p className="text-[10px] text-slate-400 text-center mt-2">
-                      🔒 Your contact information and resume are kept strictly confidential under our candidate privacy policy.
+                      Your contact information and resume are kept strictly confidential under our candidate privacy policy.
                     </p>
                   </div>
                 </form>

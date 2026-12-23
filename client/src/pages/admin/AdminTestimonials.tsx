@@ -690,6 +690,16 @@ export const AdminTestimonials: React.FC = () => {
                           >
                             <ArrowDown className="w-3.5 h-3.5" />
                           </button>
+                          <a
+                            href="/#reviews-section"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors"
+                            title="View on Website"
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                            <span>View</span>
+                          </a>
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(item)}

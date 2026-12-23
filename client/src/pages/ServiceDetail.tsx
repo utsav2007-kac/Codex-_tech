@@ -111,7 +111,7 @@ const SERVICE_DATA: Record<string, ServiceContent> = {
       'Comprehensive background, criminal, and employment verification',
       'Flexible engagement models: Contract, Contract-to-Hire, Direct Hire',
       'Dedicated Account Director and weekly hiring pipeline reviews',
-      '90-day replacement guarantee on direct-hire placements',
+      '90-day replacement policy on direct-hire placements',
       'Seamless contractor conversion pathways with zero hidden exit penalties',
     ],
     process: [
@@ -125,7 +125,7 @@ const SERVICE_DATA: Record<string, ServiceContent> = {
       { title: '48-Hour Turnaround', desc: 'Receive high-caliber candidate profiles within 2 business days of submitting your job specifications.' },
       { title: '88% Interview-to-Offer Ratio', desc: 'Our rigorous technical pre-screening means you only spend interview hours with genuinely qualified contenders.' },
       { title: 'Zero Compliance Headaches', desc: 'We manage all employer-of-record responsibilities, state tax withholding, and employment eligibility verification.' },
-      { title: '90-Day Guarantee', desc: 'If a direct-hire placement leaves within 90 days, we provide a full candidate replacement at no additional charge.' },
+      { title: '90-Day Replacement Policy', desc: 'If a direct-hire placement leaves within 90 days, we provide a full candidate replacement at no additional charge.' },
     ],
     miniCaseStudy: {
       title: 'Scaling 5 Senior Kubernetes SREs in Under 3 Weeks for Cloud Migration',
@@ -221,7 +221,7 @@ const SERVICE_DATA: Record<string, ServiceContent> = {
       { title: 'Job-Aligned Curriculum', desc: 'Our curriculum is updated quarterly based on feedback from enterprise engineering directors.' },
       { title: 'Portfolio-Ready Artifacts', desc: 'Never show a generic to-do app. Build distributed, containerized systems with live API endpoints.' },
       { title: 'Practitioner Mentors', desc: 'Learn directly from practicing engineers who work daily at top tech enterprises.' },
-      { title: 'Career Acceleration Guarantee', desc: 'Complete placement representation included upon successful capstone graduation.' },
+      { title: 'Career Acceleration Support', desc: 'Complete placement representation included upon successful capstone graduation.' },
     ],
     miniCaseStudy: {
       title: 'Manual Tester to $118k SRE Engineer in 12 Weeks',
@@ -234,7 +234,7 @@ const SERVICE_DATA: Record<string, ServiceContent> = {
       { q: 'Are classes recorded if I have to miss a session?', a: 'Yes, all live sessions are recorded in high-definition and uploaded to the student portal within 2 hours.' },
       { q: 'Do you offer flexible payment plans?', a: 'Yes, we provide 0% interest monthly installment options for all training tracks.' },
       { q: 'Which courses are currently most in demand by employers?', a: 'Java Full Stack Microservices, Cloud DevOps (Kubernetes/AWS), and Cloud Data Engineering (PySpark/Snowflake).' },
-      { q: 'Is placement assistance guaranteed upon completion?', a: 'All graduates who complete the capstones and pass our mock assessment receive direct placement representation.' },
+      { q: 'Is placement assistance included upon completion?', a: 'All graduates who complete the capstones and pass our mock assessment receive direct placement representation.' },
     ],
   },
   'background-verification': {
@@ -307,7 +307,7 @@ const SERVICE_DATA: Record<string, ServiceContent> = {
       'Dedicated compliance audit team protecting your business from worker misclassification penalties',
     ],
     process: [
-      { step: '01', title: 'Worker Classification Audit', desc: 'We examine job duties and contracts to guarantee correct W-2 or 1099 classification under federal and state tests.' },
+      { step: '01', title: 'Worker Classification Audit', desc: 'We examine job duties and contracts to support correct W-2 or 1099 classification under federal and state tests.' },
       { step: '02', title: 'Seamless Digital Onboarding', desc: 'The worker completes tax elections, direct deposit details, and E-Verify I-9 documentation online in under 10 minutes.' },
       { step: '03', title: 'Time Tracking & Approval', desc: 'Managers easily review and approve bi-weekly timesheets through our intuitive digital portal.' },
       { step: '04', title: 'Automated Disbursement', desc: 'Direct deposits are executed promptly, with automated tax remittances sent to applicable government agencies.' },
@@ -377,7 +377,7 @@ const SERVICE_DATA: Record<string, ServiceContent> = {
     faqs: [
       { q: 'How long does the rebranding process take?', a: 'You will receive your initial complete draft within 3 to 4 business days after your intake interview.' },
       { q: 'Will I receive editable files?', a: 'Yes, you receive both cleanly formatted PDF documents and fully editable Microsoft Word (.docx) files.' },
-      { q: 'Do you guarantee my resume will pass ATS parsers?', a: 'Yes, all our resumes are tested against our proprietary ATS parser to guarantee clean, uncorrupted data extraction.' },
+      { q: 'How is my resume tested against ATS parsers?', a: 'Yes, all our resumes are tested against our proprietary ATS parser to support clean, uncorrupted data extraction.' },
       { q: 'Can I request revisions?', a: 'Every package includes two rounds of revisions to ensure you are 100% confident in your new profile.' },
     ],
   },
@@ -489,7 +489,7 @@ const SERVICE_FACTS: Record<string, Array<{ icon: any; label: string; value: str
   'recruitment-staffing': [
     { icon: Zap, label: 'Shortlist Delivery', value: '48-72 Hours' },
     { icon: ShieldCheck, label: 'Interview-to-Offer', value: '88%' },
-    { icon: Star, label: 'Candidate Guarantee', value: '90 Days' },
+    { icon: Star, label: 'Candidate Support', value: '90 Days' },
   ],
   'talent-acquisition': [
     { icon: Zap, label: 'Time-to-Hire', value: '16 Days' },
@@ -509,7 +509,7 @@ const SERVICE_FACTS: Record<string, Array<{ icon: any; label: string; value: str
   'payroll-taxes': [
     { icon: Zap, label: 'Filing Accuracy', value: '100% On-Time' },
     { icon: ShieldCheck, label: 'Coverage', value: 'All 50 States' },
-    { icon: Star, label: 'Penalty Guarantee', value: 'Zero Penalties' },
+    { icon: Star, label: 'Penalty Support', value: 'Zero Penalties' },
   ],
   'resume-linkedin-rebranding': [
     { icon: Zap, label: 'ATS Score Lift', value: '52% → 96%' },

@@ -6,32 +6,37 @@ interface Milestone {
   title: string;
   desc: string;
   badge: string;
+  placements: string;
 }
 
 const milestones: Milestone[] = [
   {
     year: '2021',
     title: 'Founded in Plano, Texas',
-    desc: 'Launched by veteran cloud architects and technical recruiting leaders to replace mass application spam with direct hiring manager advocacy.',
+    desc: 'Launched by veteran cloud architects and technical recruiting leaders to replace mass application spam with direct hiring manager advocacy, delivering 250+ initial placements.',
     badge: 'Inception',
+    placements: '250+ Placements',
   },
   {
     year: '2023',
     title: 'Crossed 1,000 Placements',
     desc: 'Expanded into direct Tier-1 vendor partnerships across Fortune 500 FinTech, Healthcare, and Enterprise Cloud sectors.',
     badge: '1,000+ Placed',
+    placements: '1,000+ Placements',
   },
   {
     year: '2025',
     title: 'Hyderabad Global Delivery Hub',
-    desc: 'Inaugurated our 24/7 global talent screening and IT bootcamp center in HITEC City, scaling mock interview and training capacity.',
+    desc: 'Inaugurated our 24/7 global talent screening and IT bootcamp center in HITEC City, scaling mock interview capacity to reach 2,400+ placements.',
     badge: 'Global Scale',
+    placements: '2,400+ Placements',
   },
   {
     year: '2026',
     title: 'AI Diagnostic Benchmarking',
-    desc: 'Launched live ATS calibration diagnostics, interview telemetry scoring, and expanded to 180+ active hiring partners nationwide.',
+    desc: 'Launched live ATS calibration diagnostics, interview telemetry scoring, and expanded to 180+ active hiring partners with 3,200+ placements nationwide.',
     badge: 'Present Day',
+    placements: '3,200+ Placements',
   },
 ];
 
@@ -100,9 +105,14 @@ export const Since2021Timeline: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-4 mt-6 border-t border-gray-100 flex items-center gap-1.5 text-[11px] font-bold text-orange-600">
-                <CheckCircle2 className="w-3.5 h-3.5 text-orange-500" />
-                <span>Verified Milestone</span>
+              <div className="pt-4 mt-6 border-t border-gray-100 flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span className="inline-flex items-center gap-1.5 text-orange-600">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-orange-500" />
+                  <span>Verified Milestone</span>
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-[#C2410C] border border-orange-200/80 font-numbers">
+                  {m.placements}
+                </span>
               </div>
             </div>
           ))}

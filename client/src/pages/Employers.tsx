@@ -7,16 +7,29 @@ import {
   Clock,
   ShieldCheck,
   CheckCircle2,
-  Loader2,
   Sparkles,
   ArrowRight,
   Star,
   Users,
+  User,
+  Mail,
+  Phone,
+  Briefcase,
+  Cpu,
+  Layers,
+  MessageSquare,
 } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Button } from '../components/ui/Button';
 import { api } from '../services/api';
+import {
+  CodexFieldLabel,
+  CodexFormHeader,
+  CodexSubmitButton,
+  codexInputBaseClass,
+  codexInputErrorClass,
+} from '../components/forms/CodexFormPrimitives';
 
 export const Employers: React.FC = () => {
   const [isSuccess, setIsSuccess] = useState(false);
@@ -53,7 +66,7 @@ export const Employers: React.FC = () => {
     <div className="bg-white">
       <SEO
         title="Technical Staffing for Employers | Hire Faster, Hire Right"
-        description="Codex Tech-IT delivers pre-screened technical candidate shortlists within 48 to 72 hours. Contract, contract-to-hire, and direct-hire with a 90-day guarantee."
+        description="Codex Tech-IT delivers pre-screened technical candidate shortlists within 48 to 72 hours. Contract, contract-to-hire, and direct-hire with a 90-day replacement policy."
         canonical="/employers"
       />
 
@@ -75,7 +88,7 @@ export const Employers: React.FC = () => {
                 <Clock className="w-4 h-4 text-orange-500" /> 48-Hour Shortlist SLA
               </span>
               <span className="flex items-center gap-1.5 text-navy-900">
-                <ShieldCheck className="w-4 h-4 text-blue-600" /> 90-Day Placement Guarantee
+                <ShieldCheck className="w-4 h-4 text-blue-600" /> 90-Day Replacement Policy
               </span>
               <span className="flex items-center gap-1.5 text-navy-900">
                 <CheckCircle2 className="w-4 h-4 text-green-500" /> In-House Technical Screening
@@ -90,18 +103,22 @@ export const Employers: React.FC = () => {
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left 7 Columns: Form */}
-            <div className="lg:col-span-7 p-6 sm:p-10 rounded-3xl bg-gray-50 border border-gray-200/80 shadow-md">
-              <h2 className="font-heading font-bold text-2xl text-navy-900 mb-2">Request Technical Talent</h2>
-              <p className="text-xs sm:text-sm text-slate-500 mb-6">
-                Tell us your headcount and stack requirements. An Account Director will respond within 4 business hours.
-              </p>
+            <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xl shadow-slate-900/5">
+              <CodexFormHeader
+                badgeIcon={Building2}
+                badgeText="48-Hour Shortlist SLA"
+                titleLead="Request"
+                titleAccent="Technical Talent"
+                subtitle="Tell us your headcount and stack requirements. An Account Director will respond within 4 business hours."
+                cornerIcon={Users}
+              />
 
               {isSuccess ? (
                 <div className="py-12 text-center flex flex-col items-center">
-                  <div className="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mb-4">
+                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
-                  <h3 className="font-heading font-bold text-xl text-navy-900 mb-2">Talent Request Received!</h3>
+                  <h3 className="font-heading font-bold text-xl text-[#0F172A] mb-2">Talent Request Received!</h3>
                   <p className="text-slate-600 text-sm max-w-md mx-auto mb-6">
                     Thank you. We have assigned a Senior Technical Recruiter to your requisition. You will receive an outreach within 4 business hours.
                   </p>
@@ -121,27 +138,23 @@ export const Employers: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Company Name *</label>
+                      <CodexFieldLabel icon={Building2} label="Company Name" required />
                       <input
                         type="text"
                         placeholder="e.g. CloudScale Tech"
                         {...register('company')}
-                        className={`w-full px-4 py-2.5 rounded-xl border text-navy-900 focus:outline-none focus:ring-2 ${
-                          errors.company ? 'border-red-500 focus:ring-red-200' : 'border-gray-200 focus:ring-orange-200'
-                        }`}
+                        className={errors.company ? codexInputErrorClass : codexInputBaseClass}
                       />
                       {errors.company && <p className="text-xs text-red-500 mt-1">{errors.company.message}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Contact Person Name *</label>
+                      <CodexFieldLabel icon={User} label="Contact Person Name" required />
                       <input
                         type="text"
                         placeholder="e.g. Jason Miller"
                         {...register('contact_person')}
-                        className={`w-full px-4 py-2.5 rounded-xl border text-navy-900 focus:outline-none focus:ring-2 ${
-                          errors.contact_person ? 'border-red-500 focus:ring-red-200' : 'border-gray-200 focus:ring-orange-200'
-                        }`}
+                        className={errors.contact_person ? codexInputErrorClass : codexInputBaseClass}
                       />
                       {errors.contact_person && <p className="text-xs text-red-500 mt-1">{errors.contact_person.message}</p>}
                     </div>
@@ -149,27 +162,23 @@ export const Employers: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Work Email *</label>
+                      <CodexFieldLabel icon={Mail} label="Work Email" required />
                       <input
                         type="email"
                         placeholder="jmiller@cloudscale.com"
                         {...register('email')}
-                        className={`w-full px-4 py-2.5 rounded-xl border text-navy-900 focus:outline-none focus:ring-2 ${
-                          errors.email ? 'border-red-500 focus:ring-red-200' : 'border-gray-200 focus:ring-orange-200'
-                        }`}
+                        className={errors.email ? codexInputErrorClass : codexInputBaseClass}
                       />
                       {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Phone Number *</label>
+                      <CodexFieldLabel icon={Phone} label="Phone Number" required />
                       <input
                         type="tel"
                         placeholder="+1 (469) 555-0188"
                         {...register('phone')}
-                        className={`w-full px-4 py-2.5 rounded-xl border text-navy-900 focus:outline-none focus:ring-2 ${
-                          errors.phone ? 'border-red-500 focus:ring-red-200' : 'border-gray-200 focus:ring-orange-200'
-                        }`}
+                        className={errors.phone ? codexInputErrorClass : codexInputBaseClass}
                       />
                       {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>}
                     </div>
@@ -177,23 +186,23 @@ export const Employers: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Roles Needed *</label>
+                      <CodexFieldLabel icon={Briefcase} label="Roles Needed" required />
                       <input
                         type="text"
                         placeholder="e.g. Senior Java Microservices Dev"
                         {...register('roles_needed')}
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={errors.roles_needed ? codexInputErrorClass : codexInputBaseClass}
                       />
                       {errors.roles_needed && <p className="text-xs text-red-500 mt-1">{errors.roles_needed.message}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Target Tech Stack *</label>
+                      <CodexFieldLabel icon={Cpu} label="Target Tech Stack" required />
                       <input
                         type="text"
                         placeholder="e.g. Java, Spring Boot, Kafka, AWS"
                         {...register('tech_stack')}
-                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                        className={errors.tech_stack ? codexInputErrorClass : codexInputBaseClass}
                       />
                       {errors.tech_stack && <p className="text-xs text-red-500 mt-1">{errors.tech_stack.message}</p>}
                     </div>
@@ -201,8 +210,8 @@ export const Employers: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Headcount *</label>
-                      <select {...register('headcount')} className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-navy-900">
+                      <CodexFieldLabel icon={Users} label="Headcount" required />
+                      <select {...register('headcount')} className={codexInputBaseClass}>
                         <option value="1 Engineer">1 Engineer</option>
                         <option value="2-4 Engineers">2-4 Engineers</option>
                         <option value="5-10 Engineers">5-10 Engineers</option>
@@ -211,8 +220,8 @@ export const Employers: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Hiring Model *</label>
-                      <select {...register('hiring_model')} className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-navy-900">
+                      <CodexFieldLabel icon={Layers} label="Hiring Model" required />
+                      <select {...register('hiring_model')} className={codexInputBaseClass}>
                         <option value="Contract to Hire">Contract to Hire</option>
                         <option value="Contract (W2/C2C)">Contract (W2 / C2C)</option>
                         <option value="Direct Hire Permanent">Direct Hire Permanent</option>
@@ -221,8 +230,8 @@ export const Employers: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Hiring Timeline *</label>
-                      <select {...register('timeline')} className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-navy-900">
+                      <CodexFieldLabel icon={Clock} label="Hiring Timeline" required />
+                      <select {...register('timeline')} className={codexInputBaseClass}>
                         <option value="Immediate (1-2 weeks)">Immediate (1-2 weeks)</option>
                         <option value="Within 30 Days">Within 30 Days</option>
                         <option value="Next Quarter">Next Quarter</option>
@@ -231,29 +240,23 @@ export const Employers: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">Additional Project Notes</label>
+                    <CodexFieldLabel icon={MessageSquare} label="Additional Project Notes" />
                     <textarea
                       rows={3}
                       placeholder="Mention specific sprint deadlines, remote policies, or budget ranges..."
                       {...register('notes')}
-                      className="w-full p-3 rounded-xl border border-gray-200 text-navy-900 focus:outline-none focus:ring-2 focus:ring-orange-200"
+                      className={codexInputBaseClass}
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full mt-2 bg-orange-500 hover:bg-orange-600 text-white font-heading font-bold text-sm py-3.5 rounded-xl shadow-elevated transition-transform active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Submitting Requisition...</span>
-                      </>
-                    ) : (
-                      <span>Request Pre-Screened Candidates</span>
-                    )}
-                  </button>
+                  <div className="pt-1">
+                    <CodexSubmitButton
+                      isSubmitting={isSubmitting}
+                      loadingText="Submitting Requisition..."
+                      label="Request Pre-Screened Candidates"
+                      icon={Users}
+                    />
+                  </div>
                 </form>
               )}
             </div>

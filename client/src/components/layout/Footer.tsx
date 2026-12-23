@@ -402,19 +402,8 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* ── 3.5. SUBTLE ARCHITECTURAL WATERMARK (LIGHT MONOCHROME) ── */}
-        <div
-          data-anim="tilt-in"
-          className="pt-8 pb-2 text-center overflow-hidden select-none pointer-events-none opacity-[0.04]"
-          aria-hidden="true"
-        >
-          <span className="font-heading font-extrabold text-[15vw] leading-none tracking-tighter text-[#0F172A] inline-block">
-            CODEX
-          </span>
-        </div>
-
         {/* ── 4. LEGAL DISCLAIMER & QUALITY GOVERNOR MOTION BAR ── */}
-        <div className="pt-8 border-t border-[#E2E8F0] space-y-4 text-xs text-[#64748B]">
+        <div className="mt-10 pt-8 border-t border-[#E2E8F0] space-y-4 text-xs text-[#64748B]">
           {/* Truth Rule Compliance Notice */}
           <div className="flex items-start gap-2 text-[11px] text-[#64748B] bg-[#F8FAFC] p-3 rounded-xl border border-[#E2E8F0]">
             <ShieldCheck className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />

@@ -21,10 +21,10 @@ export const ThreeColumnHighlight: React.FC = () => {
       <div className="text-center max-w-3xl mx-auto mb-14">
         <div className="eyebrow justify-center">Strategic Advantages</div>
         <h2 className="text-h2 text-navy-900 mb-3">
-          Why Job Seekers & Employers <span className="text-brand-gradient">Choose Codex Tech-IT</span>
+          Why Job Seekers <span className="text-brand-gradient">Choose Codex Tech-IT</span>
         </h2>
         <p className="text-slate-600 text-sm">
-          A balanced, high-integrity talent ecosystem engineered to eliminate recruiting friction for both candidates and enterprise hiring managers.
+          A high-integrity talent ecosystem engineered to support IT professionals and job seekers at every stage of their career.
         </p>
       </div>
 

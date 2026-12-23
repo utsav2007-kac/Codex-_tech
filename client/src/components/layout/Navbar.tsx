@@ -154,81 +154,15 @@ const HomeNavbar: React.FC<{ onOpenConsultation: () => void }> = ({ onOpenConsul
             aria-label="Main Navigation"
             className="hidden lg:flex items-center gap-1 xl:gap-2 font-heading text-sm font-semibold transition-colors duration-200 text-slate-900"
           >
-            {/* Services with Dropdown */}
-            <div
-              ref={dropdownRef}
-              className="relative"
-              onMouseEnter={handleServicesEnter}
-              onMouseLeave={handleServicesLeave}
+            {/* Services (Direct Page Link) */}
+            <Link
+              to="/services"
+              className={`px-3 py-2 rounded-lg transition-colors animated-underline text-slate-800 hover:text-orange-600 hover:bg-slate-100/60 ${
+                location.pathname.startsWith('/services') ? 'active text-orange-600 font-bold' : ''
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => setServicesOpen(!servicesOpen)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    setServicesOpen(true);
-                  } else if (e.key === 'Escape') {
-                    setServicesOpen(false);
-                  }
-                }}
-                className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 cursor-pointer text-slate-800 hover:text-orange-600 hover:bg-slate-100/60 ${
-                  location.pathname.startsWith('/services') ? 'text-orange-600 font-bold' : ''
-                }`}
-                aria-expanded={servicesOpen}
-                aria-haspopup="true"
-                aria-controls="home-services-dropdown"
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    servicesOpen ? 'rotate-180 text-orange-500' : ''
-                  }`}
-                />
-              </button>
-
-              {/* 9 Services Mega-menu with seamless hover bridge & zero gap */}
-              {servicesOpen && (
-                <div
-                  id="home-services-dropdown"
-                  className="absolute top-full pt-2.5 -left-12 w-[620px] z-50 pointer-events-auto"
-                  onMouseEnter={handleServicesEnter}
-                  onMouseLeave={handleServicesLeave}
-                >
-                  {/* Invisible hover bridge spanning the vertical gap between button and card */}
-                  <div className="absolute -top-3 left-0 right-0 h-4 pointer-events-auto" aria-hidden="true" />
-
-                  <div className="bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 p-5 grid grid-cols-2 gap-2.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                    <div className="col-span-2 pb-2 mb-1 border-b border-gray-100 flex items-center justify-between">
-                      <span className="text-xs uppercase tracking-wider text-slate-500 font-bold">
-                        Specialized IT Solutions
-                      </span>
-                      <Link
-                        to="/services"
-                        onClick={() => setServicesOpen(false)}
-                        className="text-xs text-blue-600 hover:text-blue-700 font-bold inline-flex items-center gap-1 group"
-                      >
-                        View all services <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                      </Link>
-                    </div>
-                    {siteConfig.services.map((s) => (
-                      <Link
-                        key={s.slug}
-                        to={`/services/${s.slug}`}
-                        onClick={() => setServicesOpen(false)}
-                        className="p-2.5 rounded-xl hover:bg-slate-50 transition-colors group flex flex-col border border-transparent hover:border-slate-100"
-                      >
-                        <span className="text-sm font-bold text-navy-900 group-hover:text-orange-600 transition-colors flex items-center justify-between">
-                          {s.title}
-                          <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-orange-600" />
-                        </span>
-                        <span className="text-xs text-slate-600 line-clamp-2 leading-relaxed mt-0.5">{s.desc}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+              Services
+            </Link>
 
             {/* About Us */}
             <Link
@@ -350,43 +284,14 @@ const HomeNavbar: React.FC<{ onOpenConsultation: () => void }> = ({ onOpenConsul
 
               {/* Drawer Links */}
               <div className="flex flex-col gap-1 font-heading text-base font-semibold text-navy-900 py-6 border-b border-gray-100">
-                {/* Services Accordion in Mobile */}
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="w-full flex items-center justify-between py-2.5 text-navy-900 hover:text-orange-500 cursor-pointer"
-                    aria-expanded={mobileServicesOpen}
-                  >
-                    <span>Services</span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        mobileServicesOpen ? 'rotate-180 text-orange-500' : ''
-                      }`}
-                    />
-                  </button>
-                  {mobileServicesOpen && (
-                    <div className="pl-3 pb-2 flex flex-col gap-2 border-l-2 border-orange-200 ml-1 mt-1 text-sm">
-                      <Link
-                        to="/services"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="text-orange-600 font-bold py-1"
-                      >
-                        All Services Overview →
-                      </Link>
-                      {siteConfig.services.map((s) => (
-                        <Link
-                          key={s.slug}
-                          to={`/services/${s.slug}`}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="text-slate-600 hover:text-orange-500 py-1"
-                        >
-                          {s.title}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                {/* Services Direct Link in Mobile */}
+                <Link
+                  to="/services"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-navy-900 hover:text-orange-500 py-2.5"
+                >
+                  Services
+                </Link>
 
                 <Link
                   to="/about"
@@ -593,70 +498,15 @@ const DefaultNavbar: React.FC<{ onOpenConsultation: () => void }> = ({ onOpenCon
             aria-label="Main Navigation"
             className="hidden lg:flex items-center gap-1 font-heading text-sm font-semibold transition-colors text-slate-700"
           >
-            {/* Services Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={handleDefaultServicesEnter}
-              onMouseLeave={handleDefaultServicesLeave}
+            {/* Services (Direct Page Link) */}
+            <Link
+              to="/services"
+              className={`px-3 py-2 rounded-lg transition-colors animated-underline hover:text-orange-500 hover:bg-orange-50/50 ${
+                location.pathname.startsWith('/services') ? 'active text-orange-500 font-bold' : ''
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => setServicesOpen(!servicesOpen)}
-                className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 cursor-pointer hover:text-orange-500 hover:bg-orange-50/50 ${
-                  location.pathname.startsWith('/services') ? 'text-orange-500 font-bold' : ''
-                }`}
-                aria-expanded={servicesOpen}
-                aria-haspopup="true"
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    servicesOpen ? 'rotate-180 text-orange-500' : ''
-                  }`}
-                />
-              </button>
-
-              {/* Mega-menu: 9 services with seamless hover bridge & zero gap */}
-              {servicesOpen && (
-                <div
-                  className="absolute top-full pt-2.5 -left-20 w-[640px] z-50 pointer-events-auto"
-                  onMouseEnter={handleDefaultServicesEnter}
-                  onMouseLeave={handleDefaultServicesLeave}
-                >
-                  {/* Invisible hover bridge spanning the vertical gap */}
-                  <div className="absolute -top-3 left-0 right-0 h-4 pointer-events-auto" aria-hidden="true" />
-
-                  <div className="bg-white text-slate-900 rounded-2xl shadow-elevated border border-slate-200/90 p-5 grid grid-cols-2 gap-3 animate-in fade-in slide-in-from-top-1 duration-200">
-                    <div className="col-span-2 pb-2 mb-1 border-b border-gray-100 flex items-center justify-between">
-                      <span className="text-xs uppercase tracking-wider text-slate-500 font-bold">
-                        Specialized IT Solutions
-                      </span>
-                      <Link
-                        to="/services"
-                        onClick={() => setServicesOpen(false)}
-                        className="text-xs text-blue-600 hover:text-blue-700 font-bold inline-flex items-center gap-1 group"
-                      >
-                        View all services <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                      </Link>
-                    </div>
-                    {siteConfig.services.map((s) => (
-                      <Link
-                        key={s.slug}
-                        to={`/services/${s.slug}`}
-                        onClick={() => setServicesOpen(false)}
-                        className="p-2.5 rounded-xl hover:bg-slate-50 transition-colors group flex flex-col border border-transparent hover:border-slate-100"
-                      >
-                        <span className="text-sm font-bold text-navy-900 group-hover:text-orange-500 transition-colors flex items-center justify-between">
-                          {s.title}
-                          <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all text-orange-500" />
-                        </span>
-                        <span className="text-xs text-slate-600 line-clamp-2 leading-relaxed mt-0.5">{s.desc}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+              Services
+            </Link>
 
             {/* About Us */}
             <Link
@@ -775,43 +625,14 @@ const DefaultNavbar: React.FC<{ onOpenConsultation: () => void }> = ({ onOpenCon
                   About Us
                 </Link>
 
-                {/* Services Accordion in Mobile */}
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="w-full flex items-center justify-between py-2.5 text-navy-900 hover:text-orange-500 cursor-pointer"
-                    aria-expanded={mobileServicesOpen}
-                  >
-                    <span>Services</span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        mobileServicesOpen ? 'rotate-180 text-orange-500' : ''
-                      }`}
-                    />
-                  </button>
-                  {mobileServicesOpen && (
-                    <div className="pl-3 pb-2 flex flex-col gap-2 border-l-2 border-orange-200 ml-1 mt-1 text-sm animate-in fade-in slide-in-from-top-1 duration-150">
-                      <Link
-                        to="/services"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="text-orange-600 font-bold py-1 flex items-center gap-1"
-                      >
-                        All Services Overview <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                      {siteConfig.services.map((s) => (
-                        <Link
-                          key={s.slug}
-                          to={`/services/${s.slug}`}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="text-slate-600 hover:text-orange-500 py-1"
-                        >
-                          {s.title}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                {/* Services Direct Link in Mobile */}
+                <Link
+                  to="/services"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-navy-900 hover:text-orange-500 py-2.5"
+                >
+                  Services
+                </Link>
 
                 <Link
                   to="/careers"

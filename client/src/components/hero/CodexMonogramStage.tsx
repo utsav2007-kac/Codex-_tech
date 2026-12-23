@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FileCheck, Linkedin, Target, Award, ArrowUpRight } from 'lucide-react';
+import { Briefcase, Users, GraduationCap, Target } from 'lucide-react';
 
 // Lazy load the heavy Three.js / R3F Canvas off the critical path
 const CodexMonogramCanvas = React.lazy(() => import('./CodexMonogramCanvas'));
@@ -29,13 +29,13 @@ export function StaticFallback() {
 // ── FOUR BALANCED INTERACTIVE TOOLS (MATCHING IMAGE 4 RED CIRCLES) ──────────────
 const jobCardsData = [
   {
-    id: 'resume-analyzer',
-    role: 'Resume Analyzer',
-    stack: 'ATS Optimization · Scoring',
-    badge: '98% ATS Match',
-    salary: 'Instant Audit',
-    icon: FileCheck,
-    link: '/tools/resume-analyzer',
+    id: 'it-career-development',
+    role: 'IT Career Development',
+    stack: 'Skills · Resume · Career Guidance',
+    badge: 'Career Support',
+    salary: '01 · Growth',
+    icon: Briefcase,
+    link: '/services/job-placement',
     accentBorder: 'border-orange-200/80',
     iconBg: 'bg-orange-50 border border-orange-200/80 text-[#F15A34]',
     badgeBg: 'bg-orange-50 text-orange-700 border border-orange-200/80',
@@ -43,13 +43,13 @@ const jobCardsData = [
     activeGlow: 'ring-2 ring-[#F15A34]/50 shadow-[0_18px_45px_rgba(241,90,52,0.22)]',
   },
   {
-    id: 'linkedin-analyzer',
-    role: 'LinkedIn Profile Analyzer',
-    stack: 'Executive Presence · Inbound',
-    badge: 'Top 2% Brand',
-    salary: '+340% Reach',
-    icon: Linkedin,
-    link: '/tools/linkedin-analyzer',
+    id: 'it-staffing-solutions',
+    role: 'IT Staffing Solutions',
+    stack: 'Skilled Professionals · Hiring Support',
+    badge: 'Staffing',
+    salary: '02 · Talent',
+    icon: Users,
+    link: '/services/recruitment-staffing',
     accentBorder: 'border-blue-200/90',
     iconBg: 'bg-blue-50 border border-blue-200/80 text-[#1F6AA5]',
     badgeBg: 'bg-blue-50 text-[#1F6AA5] border border-blue-200/80',
@@ -57,13 +57,13 @@ const jobCardsData = [
     activeGlow: 'ring-2 ring-[#1F6AA5]/50 shadow-[0_18px_45px_rgba(31,106,165,0.24)]',
   },
   {
-    id: 'job-match-score',
-    role: 'Job Match Score',
-    stack: 'Requisition Compatibility',
-    badge: '98% Match',
-    salary: 'Direct Fit',
-    icon: Target,
-    link: '/tools/job-match-score',
+    id: 'technical-training',
+    role: 'Technical Training',
+    stack: 'Learn · Upskill · Grow',
+    badge: 'IT Training',
+    salary: '03 · Skills',
+    icon: GraduationCap,
+    link: '/services/it-training',
     accentBorder: 'border-indigo-200/80',
     iconBg: 'bg-indigo-50 border border-indigo-200/80 text-indigo-600',
     badgeBg: 'bg-indigo-50 text-indigo-700 border border-indigo-200/80',
@@ -71,13 +71,13 @@ const jobCardsData = [
     activeGlow: 'ring-2 ring-indigo-500/50 shadow-[0_18px_45px_rgba(99,102,241,0.22)]',
   },
   {
-    id: 'interview-readiness',
-    role: 'Interview Readiness',
-    stack: 'System Design · STAR Defense',
-    badge: '94% Ready',
-    salary: 'Offer Calibrated',
-    icon: Award,
-    link: '/tools/interview-readiness',
+    id: 'recruitment-solutions',
+    role: 'Recruitment Solutions',
+    stack: 'Talent Search · Candidate Matching',
+    badge: 'Recruitment',
+    salary: '04 · Matching',
+    icon: Target,
+    link: '/services/talent-acquisition',
     accentBorder: 'border-emerald-200/80',
     iconBg: 'bg-emerald-50 border border-emerald-200/80 text-emerald-600',
     badgeBg: 'bg-emerald-50 text-emerald-700 border border-emerald-200/80',
@@ -275,7 +275,7 @@ export const CodexMonogramStage: React.FC = () => {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onMouseLeave={handleMouseLeave}
-        className="relative w-full max-w-[620px] h-[340px] sm:h-[490px] lg:h-[550px] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-visible touch-pan-y hero-anim-3d"
+        className="relative w-full max-w-[640px] h-[340px] sm:h-[490px] lg:h-[540px] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-visible touch-pan-y hero-anim-3d"
         aria-label="Codex Tech-IT 3D Glass Monogram Stage"
       >
         {/* ── B. LIGHT WASH (Feathered radial background glows) ── */}
@@ -415,137 +415,137 @@ export const CodexMonogramStage: React.FC = () => {
           <circle cx="382" cy="388" r="3" fill="#10B981" opacity={activeCardIdx === 3 ? 1 : 0.45} />
         </svg>
 
-        {/* ── 1. TOOL CARD 1: RESUME ANALYZER (Upper-Left Area) ── */}
+        {/* ── 1. CARD 1: IT CAREER DEVELOPMENT (Upper-Left Area) ── */}
         <Link
           to={card1.link}
           onPointerDown={(e) => e.stopPropagation()}
-          className="hero-anim-card-1 absolute top-3 sm:top-5 left-1 sm:left-2 lg:-left-2 z-20 w-[252px] sm:w-[266px] lg:w-[276px] hidden sm:flex group/tool"
-          aria-label={`${card1.role} tool`}
+          className="hero-anim-card-1 absolute top-2 sm:top-3 left-0 z-20 w-[228px] sm:w-[238px] xl:w-[252px] hidden sm:flex group/tool"
+          aria-label={`${card1.role}`}
         >
           <div
-            className={`hero-card-inner-1 w-full p-3 flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_35px_rgba(31,106,165,0.08)] transition-all duration-300 group-hover/tool:scale-105 group-hover/tool:border-[#F15A34]/50 ${
+            className={`hero-card-inner-1 w-full min-h-[82px] p-3 flex items-center gap-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_35px_rgba(31,106,165,0.08)] transition-all duration-300 group-hover/tool:scale-105 group-hover/tool:border-[#F15A34]/50 ${
               activeCardIdx === 0 ? card1.activeGlow : 'hover:shadow-[0_18px_40px_rgba(31,106,165,0.15)]'
             }`}
           >
             <div className={`w-9 h-9 rounded-xl ${card1.iconBg} flex items-center justify-center shrink-0`}>
-              <FileCheck className="w-4 h-4" />
+              <Briefcase className="w-4 h-4" />
             </div>
             <div className="leading-tight flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1.5 mb-1">
-                <span className="font-heading font-bold text-[12.5px] text-[#0B1B2E] truncate group-hover/tool:text-[#C2410C] transition-colors">
-                  {card1.role}
-                </span>
-                <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${card1.badgeBg} shrink-0`}>
+                <span className={`px-2 py-0.5 rounded-full text-[9.5px] font-bold ${card1.badgeBg}`}>
                   {card1.badge}
                 </span>
-              </div>
-              <div className="font-sans font-medium text-[11px] text-slate-500 truncate flex items-center justify-between">
-                <span className="truncate">{card1.stack}</span>
-                <span className={`font-numbers font-bold text-[11px] ${card1.salaryColor} ml-1.5 shrink-0`}>
+                <span className={`font-numbers font-bold text-[10px] ${card1.salaryColor}`}>
                   {card1.salary}
                 </span>
+              </div>
+              <div className="font-heading font-bold text-[12.5px] text-[#0B1B2E] group-hover/tool:text-[#C2410C] transition-colors truncate">
+                {card1.role}
+              </div>
+              <div className="font-sans font-medium text-[10.5px] tracking-tight text-slate-500 mt-0.5 truncate">
+                {card1.stack}
               </div>
             </div>
           </div>
         </Link>
 
-        {/* ── 2. TOOL CARD 2: LINKEDIN PROFILE ANALYZER (Upper-Right Area) ── */}
+        {/* ── 2. CARD 2: IT STAFFING SOLUTIONS (Upper-Right Area) ── */}
         <Link
           to={card2.link}
           onPointerDown={(e) => e.stopPropagation()}
-          className="hero-anim-card-2 absolute top-5 sm:top-7 right-1 sm:right-2 lg:-right-2 z-20 w-[252px] sm:w-[266px] lg:w-[276px] hidden sm:flex group/tool"
-          aria-label={`${card2.role} tool`}
+          className="hero-anim-card-2 absolute top-2 sm:top-3 right-0 z-20 w-[228px] sm:w-[238px] xl:w-[252px] hidden sm:flex group/tool"
+          aria-label={`${card2.role}`}
         >
           <div
-            className={`hero-card-inner-2 w-full p-3 flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur-md border ${card2.accentBorder} shadow-[0_16px_40px_rgba(31,106,165,0.12)] transition-all duration-300 group-hover/tool:scale-105 group-hover/tool:border-[#1F6AA5]/60 ${
+            className={`hero-card-inner-2 w-full min-h-[82px] p-3 flex items-center gap-2.5 rounded-2xl bg-white/95 backdrop-blur-md border ${card2.accentBorder} shadow-[0_16px_40px_rgba(31,106,165,0.12)] transition-all duration-300 group-hover/tool:scale-105 group-hover/tool:border-[#1F6AA5]/60 ${
               activeCardIdx === 1 ? card2.activeGlow : 'hover:shadow-[0_20px_45px_rgba(31,106,165,0.20)]'
             }`}
           >
             <div className={`w-9 h-9 rounded-xl ${card2.iconBg} flex items-center justify-center shrink-0`}>
-              <Linkedin className="w-4 h-4" />
+              <Users className="w-4 h-4" />
             </div>
             <div className="leading-tight flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1.5 mb-1">
-                <span className="font-heading font-bold text-[12.5px] text-[#0B1B2E] truncate group-hover/tool:text-[#1F6AA5] transition-colors">
-                  {card2.role}
-                </span>
-                <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${card2.badgeBg} shrink-0`}>
+                <span className={`px-2 py-0.5 rounded-full text-[9.5px] font-bold ${card2.badgeBg}`}>
                   {card2.badge}
                 </span>
-              </div>
-              <div className="font-sans font-medium text-[11px] text-slate-500 truncate flex items-center justify-between">
-                <span className="truncate">{card2.stack}</span>
-                <span className={`font-numbers font-bold text-[11px] ${card2.salaryColor} ml-1.5 shrink-0`}>
+                <span className={`font-numbers font-bold text-[10px] ${card2.salaryColor}`}>
                   {card2.salary}
                 </span>
+              </div>
+              <div className="font-heading font-bold text-[12.5px] text-[#0B1B2E] group-hover/tool:text-[#1F6AA5] transition-colors truncate">
+                {card2.role}
+              </div>
+              <div className="font-sans font-medium text-[10.5px] tracking-tight text-slate-500 mt-0.5 truncate">
+                {card2.stack}
               </div>
             </div>
           </div>
         </Link>
 
-        {/* ── 3. TOOL CARD 3: JOB MATCH SCORE (Lower-Left Area) ── */}
+        {/* ── 3. CARD 3: TECHNICAL TRAINING (Lower-Left Area) ── */}
         <Link
           to={card3.link}
           onPointerDown={(e) => e.stopPropagation()}
-          className="hero-anim-card-3 absolute bottom-4 sm:bottom-6 left-1 sm:left-2 lg:-left-2 z-20 w-[252px] sm:w-[266px] lg:w-[276px] hidden sm:flex group/tool"
-          aria-label={`${card3.role} tool`}
+          className="hero-anim-card-3 absolute bottom-2 sm:bottom-3 left-0 z-20 w-[228px] sm:w-[238px] xl:w-[252px] hidden sm:flex group/tool"
+          aria-label={`${card3.role}`}
         >
           <div
-            className={`hero-card-inner-3 w-full p-3 flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_35px_rgba(99,102,241,0.08)] transition-all duration-300 group-hover/tool:scale-105 group-hover/tool:border-indigo-400 ${
+            className={`hero-card-inner-3 w-full min-h-[82px] p-3 flex items-center gap-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_35px_rgba(99,102,241,0.08)] transition-all duration-300 group-hover/tool:scale-105 group-hover/tool:border-indigo-400 ${
               activeCardIdx === 2 ? card3.activeGlow : 'hover:shadow-[0_18px_40px_rgba(99,102,241,0.18)]'
             }`}
           >
             <div className={`w-9 h-9 rounded-xl ${card3.iconBg} flex items-center justify-center shrink-0`}>
-              <Target className="w-4 h-4" />
+              <GraduationCap className="w-4 h-4" />
             </div>
             <div className="leading-tight flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1.5 mb-1">
-                <span className="font-heading font-bold text-[12.5px] text-[#0B1B2E] truncate group-hover/tool:text-indigo-600 transition-colors">
-                  {card3.role}
-                </span>
-                <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${card3.badgeBg} shrink-0`}>
+                <span className={`px-2 py-0.5 rounded-full text-[9.5px] font-bold ${card3.badgeBg}`}>
                   {card3.badge}
                 </span>
-              </div>
-              <div className="font-sans font-medium text-[11px] text-slate-500 truncate flex items-center justify-between">
-                <span className="truncate">{card3.stack}</span>
-                <span className={`font-numbers font-bold text-[11px] ${card3.salaryColor} ml-1.5 shrink-0`}>
+                <span className={`font-numbers font-bold text-[10px] ${card3.salaryColor}`}>
                   {card3.salary}
                 </span>
+              </div>
+              <div className="font-heading font-bold text-[12.5px] text-[#0B1B2E] group-hover/tool:text-indigo-600 transition-colors truncate">
+                {card3.role}
+              </div>
+              <div className="font-sans font-medium text-[10.5px] tracking-tight text-slate-500 mt-0.5 truncate">
+                {card3.stack}
               </div>
             </div>
           </div>
         </Link>
 
-        {/* ── 4. TOOL CARD 4: INTERVIEW READINESS (Lower-Right Area) ── */}
+        {/* ── 4. CARD 4: RECRUITMENT SOLUTIONS (Lower-Right Area) ── */}
         <Link
           to={card4.link}
           onPointerDown={(e) => e.stopPropagation()}
-          className="hero-anim-card-4 absolute bottom-4 sm:bottom-6 right-2 sm:right-4 lg:right-3 z-20 w-[252px] sm:w-[266px] lg:w-[276px] hidden sm:flex group/tool"
-          aria-label={`${card4.role} tool`}
+          className="hero-anim-card-4 absolute bottom-2 sm:bottom-3 right-0 z-20 w-[228px] sm:w-[238px] xl:w-[252px] hidden sm:flex group/tool"
+          aria-label={`${card4.role}`}
         >
           <div
-            className={`hero-card-inner-4 w-full p-3 flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_35px_rgba(16,185,129,0.08)] transition-all duration-300 group-hover/tool:scale-105 group-hover/tool:border-emerald-400 ${
+            className={`hero-card-inner-4 w-full min-h-[82px] p-3 flex items-center gap-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_35px_rgba(16,185,129,0.08)] transition-all duration-300 group-hover/tool:scale-105 group-hover/tool:border-emerald-400 ${
               activeCardIdx === 3 ? card4.activeGlow : 'hover:shadow-[0_18px_40px_rgba(16,185,129,0.18)]'
             }`}
           >
             <div className={`w-9 h-9 rounded-xl ${card4.iconBg} flex items-center justify-center shrink-0`}>
-              <Award className="w-4 h-4" />
+              <Target className="w-4 h-4" />
             </div>
             <div className="leading-tight flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1.5 mb-1">
-                <span className="font-heading font-bold text-[12.5px] text-[#0B1B2E] truncate group-hover/tool:text-emerald-600 transition-colors">
-                  {card4.role}
-                </span>
-                <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${card4.badgeBg} shrink-0`}>
+                <span className={`px-2 py-0.5 rounded-full text-[9.5px] font-bold ${card4.badgeBg}`}>
                   {card4.badge}
                 </span>
-              </div>
-              <div className="font-sans font-medium text-[11px] text-slate-500 truncate flex items-center justify-between">
-                <span className="truncate">{card4.stack}</span>
-                <span className={`font-numbers font-bold text-[11px] ${card4.salaryColor} ml-1.5 shrink-0`}>
+                <span className={`font-numbers font-bold text-[10px] ${card4.salaryColor}`}>
                   {card4.salary}
                 </span>
+              </div>
+              <div className="font-heading font-bold text-[12.5px] text-[#0B1B2E] group-hover/tool:text-emerald-600 transition-colors truncate">
+                {card4.role}
+              </div>
+              <div className="font-sans font-medium text-[10.5px] tracking-tight text-slate-500 mt-0.5 truncate">
+                {card4.stack}
               </div>
             </div>
           </div>

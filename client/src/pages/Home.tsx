@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   CheckCircle2,
@@ -35,16 +36,14 @@ import { useMotionSystem } from '../motion';
 
 // New Signature Components for Home
 import { WorkforceTalentEcosystem } from '../components/home/WorkforceTalentEcosystem';
-import { ThreeColumnHighlight } from '../components/home/ThreeColumnHighlight';
 import { Since2021Timeline } from '../components/home/Since2021Timeline';
 import { DataVisualizations } from '../components/charts/DataVisualizations';
 import { ReviewsWall } from '../components/reviews/ReviewsWall';
 import { HomeFAQ } from '../components/home/HomeFAQ';
-import { HomeBlogTeaser } from '../components/home/HomeBlogTeaser';
 
 export const Home: React.FC = () => {
   const outletCtx = useOutletContext<{ onOpenConsultation?: () => void }>() || {};
-  const onOpenConsultation = outletCtx.onOpenConsultation || (() => {});
+  const onOpenConsultation = outletCtx.onOpenConsultation || (() => { });
 
   const homeRef = useRef<HTMLDivElement>(null);
   useMotionSystem(homeRef);
@@ -58,7 +57,7 @@ export const Home: React.FC = () => {
       .then((res) => {
         if (res.data?.data) setLivePlacements(res.data.data.slice(0, 4));
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   return (
@@ -75,14 +74,14 @@ export const Home: React.FC = () => {
       {/* ── 1. SIGNATURE LIGHT SKY-TO-CREAM HERO WITH 3D MONOGRAM STAGE ── */}
       <section
         data-nav-theme="light"
-        className="hero-section relative pt-[calc(var(--nav-h)+var(--nav-top)+20px)] pb-20 lg:pt-[calc(var(--nav-h)+var(--nav-top)+32px)] lg:pb-32 overflow-hidden bg-gradient-to-b from-[#E8F2FF] via-[#FFF7ED]/80 to-[#FFFFFF] text-[#0F172A] border-b border-[#E2E8F0]"
+        className="hero-section relative pt-24 sm:pt-24 lg:pt-28 pb-14 lg:pb-20 overflow-hidden bg-gradient-to-b from-[#E8F2FF] via-[#FFF7ED]/80 to-[#FFFFFF] text-[#0F172A] border-b border-[#E2E8F0]"
       >
         {/* Soft Ambient Radial Lights */}
         <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-orange-500/10 rounded-full filter blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-10 w-[450px] h-[450px] bg-blue-500/10 rounded-full filter blur-[110px] pointer-events-none" />
 
         <div className="container-custom relative z-10" data-anim="stage-recede">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Column: Copy & Actions */}
             <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left relative z-10">
               <div className="w-full">
@@ -90,61 +89,49 @@ export const Home: React.FC = () => {
                 <div className="eyebrow mb-4" data-testid="hero-label">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-[#C2410C] border border-orange-200/90 hero-entrance-eyebrow shadow-xs">
                     <Sparkles className="w-3.5 h-3.5 text-[#C2410C]" />
-                    IT Recruitment · Staffing · Direct Placement
+                    IT TRAINING · STAFFING · RECRUITMENT · CAREER DEVELOPMENT
                   </span>
                 </div>
 
                 <h1
-                  className="text-display text-[#0F172A] mb-6 hero-anim-headline overflow-visible leading-tight"
+                  className="text-[clamp(2.3rem,3.85vw,3.85rem)] font-heading font-black tracking-tight leading-[1.08] text-[#0F172A] mb-4 hero-anim-headline overflow-visible"
                   data-testid="hero-h1"
                 >
-                  <span className="block sm:inline hero-anim-line-1 pb-1">We Deliver</span>{' '}
+                  <span className="block sm:inline hero-anim-line-1 pb-1">Build Your IT Career.</span>{' '}
                   <span className="block sm:inline hero-anim-line-2 pb-1">
-                    Jobs{' '}
+                    Connect With{' '}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#2563EB]">
-                      Faster.
+                      Global Opportunities.
                     </span>
                   </span>
                 </h1>
 
+                <p className="text-base sm:text-lg font-heading font-bold text-[#0F172A] mb-3">
+                  Your Trusted Partner for IT Careers &amp; Talent Solutions.
+                </p>
+
                 <p
-                  className="text-body-lg text-[#475569] font-normal mb-8 max-w-xl leading-relaxed hero-anim-para"
+                  className="text-body-lg text-[#475569] font-normal mb-6 max-w-xl leading-relaxed hero-anim-para"
                   data-testid="hero-para"
                 >
                   <span className="inline-block hero-entrance-para">
-                    Codex Tech-IT connects skilled IT professionals with companies ready to hire, through sharp profile positioning, live technical coaching, and direct employer advocacy.
+                    Codex Tech-IT empowers aspiring and experienced IT professionals with industry-relevant training, career guidance, resume building, and interview preparation. We also help businesses find skilled IT talent through reliable staffing and recruitment solutions across India, the USA, and Canada.
                   </span>
                 </p>
-
-                {/* CTAs */}
-                <div
-                  className="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto hero-anim-cta"
-                  data-testid="hero-buttons"
-                >
-                  <div className="hero-entrance-cta flex flex-wrap items-center gap-4">
-                    <MagneticButton strength={0.2}>
-                      <Button
-                        variant="primary"
-                        size="lg"
-                        href="/careers"
-                        className="btn-primary-orange bg-[#C2410C] hover:bg-[#9A3412] text-white shadow-elevated"
-                      >
-                        Find My Next Job <ArrowRight className="w-5 h-5 ml-1" />
-                      </Button>
-                    </MagneticButton>
-                  </div>
-                </div>
 
                 {/* Floating trust indicators */}
                 <div className="flex flex-wrap items-center gap-3 hero-anim-chips hero-entrance-chips">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
-                    <Zap className="w-3.5 h-3.5 text-orange-600" /> Fast 10-21 day interviews
+                    <TrendingUp className="w-3.5 h-3.5 text-orange-600" /> Career Growth Support
                   </div>
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
-                    <ShieldCheck className="w-3.5 h-3.5 text-blue-600" /> Pre-screened talent
+                    <ShieldCheck className="w-3.5 h-3.5 text-blue-600" /> Skilled IT Talent
                   </div>
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
-                    <Compass className="w-3.5 h-3.5 text-emerald-600" /> Career-first advocacy
+                    <Compass className="w-3.5 h-3.5 text-emerald-600" /> Global Recruitment Support
+                  </div>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 text-xs font-semibold text-slate-700 shadow-xs">
+                    <GraduationCap className="w-3.5 h-3.5 text-indigo-600" /> Professional Training
                   </div>
                 </div>
               </div>
@@ -159,19 +146,12 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ── 2. DUAL-DIRECTION 3D SCROLLING SHOWCASE (WORKING BOTH SIDES) ── */}
-      <section data-nav-theme="dark" data-anim="split-lines" className="relative overflow-hidden bg-[#070E1A] border-b border-slate-800">
+      <section data-nav-theme="light" data-anim="split-lines" className="relative overflow-hidden bg-white border-b border-[#E2E8F0]">
         <Dual3DScrollShowcase />
       </section>
 
       {/* ── 3. WORKFORCE TALENT ECOSYSTEM (LIGHT & DARK ARCHITECTURE MATCHING IMAGE 3) ── */}
       <WorkforceTalentEcosystem />
-
-      {/* ── 4. WHY JOB SEEKERS & EMPLOYERS CHOOSE CODEX (THREE-COLUMN HIGHLIGHT MATCHING REFERENCE 1) ── */}
-      <section data-nav-theme="light" data-anim="flip-rows" className="section-padding bg-slate-50/60 border-b border-gray-200/70">
-        <div className="container-custom">
-          <ThreeColumnHighlight />
-        </div>
-      </section>
 
       {/* ── 5. SERVICES GRID (9 SPECIALIZED SOLUTIONS) ── */}
       <section data-nav-theme="light" className="section-padding bg-white border-b border-gray-200/70">
@@ -225,19 +205,23 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 7. DATA VISUALISATIONS (CHARTS, VELOCITY GAUGE, & BENCHMARKS - REFINED LIGHT-DARK PALETTE) ── */}
-      <section id="performance-numbers" data-nav-theme="dark" data-anim="tilt-in" className="section-padding bg-gradient-to-b from-[#182338] via-[#21304A] to-[#182338] text-white border-b border-slate-700/80 relative overflow-hidden">
-        {/* Ambient background glow matching website brand colors */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-gradient-to-r from-[#F15A24]/15 via-[#1F6AA5]/20 to-[#F15A24]/10 blur-[130px] pointer-events-none rounded-full" />
+      {/* ── 7. LIVE TELEMETRY COUNTERS (CODEX LOGO COLOR PALETTE) ── */}
+      <section id="performance-numbers" data-nav-theme="light" data-anim="tilt-in" className="section-padding bg-gradient-to-br from-[#DBEAFE] via-[#FFF7ED] to-[#FFEDD5] text-[#0F172A] border-y border-[#FED7AA]/70 relative overflow-hidden">
+        {/* Ambient background glow matching Codex logo colors */}
+        <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[340px] bg-[#1F6AA5]/15 blur-[130px] pointer-events-none rounded-full" />
+        <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[700px] h-[340px] bg-[#F15A24]/15 blur-[130px] pointer-events-none rounded-full" />
 
         <div className="container-custom relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <div className="eyebrow justify-center text-[#F15A24]">Analytics & Insights</div>
-            <h2 className="text-h2 text-white mb-3">
-              Performance <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F15A24] via-[#EA580C] to-[#3B82F6]">By the Numbers.</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 border border-orange-200/90 text-[11px] font-mono font-bold uppercase tracking-wider text-[#C2410C] mb-3 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#C2410C] animate-pulse" />
+              <span>Live Activity Feed</span>
+            </div>
+            <h2 className="text-h2 text-[#0F172A] mb-3">
+              Performance <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#2563EB]">By the Numbers.</span>
             </h2>
-            <p className="text-slate-400 text-sm">
-              Live placement benchmarks, compensation medians, and interview scheduling velocity across our engineering cohorts.
+            <p className="text-[#475569] text-sm">
+              Real-time candidate training, resume optimization, interview preparation, and employer outreach activity across our hubs.
             </p>
           </div>
 
@@ -264,13 +248,6 @@ export const Home: React.FC = () => {
                 Direct hiring manager requisitions across enterprise cloud, distributed backend, and real-time data pipelines.
               </p>
             </div>
-            <Link
-              to="/careers"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] hover:text-[#9A3412] hover:underline shrink-0"
-            >
-              <span>View All Open Positions</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
 
           <div
@@ -379,7 +356,7 @@ export const Home: React.FC = () => {
 
       {/* ── 10. RECENT VERIFIED PLACEMENTS FEED ── */}
       {livePlacements.length > 0 && (
-        <section data-nav-theme="light" className="section-padding bg-slate-50/70 border-b border-gray-200/70">
+        <section id="recent-placements" data-nav-theme="light" className="section-padding bg-slate-50/70 border-b border-gray-200/70">
           <div className="container-custom">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
@@ -424,43 +401,75 @@ export const Home: React.FC = () => {
       {/* ── 11. FAQ ACCORDION (Interactive Tabs, Search, Fallback) ── */}
       <HomeFAQ />
 
-      {/* ── 12. LATEST ENGINEERING & RECRUITING BLOG PUBLICATIONS ── */}
-      <HomeBlogTeaser />
-
       {/* ── 13. CLOSING CALL TO ACTION ── */}
       <section data-nav-theme="light" data-anim="tilt-in" className="py-20 bg-gradient-to-r from-[#FFF7ED] via-[#FFF4D6]/50 to-[#E8F2FF] text-[#0F172A] border-t border-[#E2E8F0] relative overflow-hidden">
+        {/* Ambient Floating Codex Glows */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: [0, 24, 0], y: [0, -16, 0], opacity: [0.45, 0.7, 0.45] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -top-16 left-[10%] w-80 h-80 rounded-full bg-[#EA580C]/15 blur-[95px]"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={{ x: [0, -24, 0], y: [0, 18, 0], opacity: [0.45, 0.7, 0.45] }}
+          transition={{ duration: 9.5, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -bottom-20 right-[10%] w-96 h-96 rounded-full bg-[#2563EB]/15 blur-[100px]"
+        />
+
         <div className="container-custom max-w-4xl text-center relative z-10">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-[#C2410C] mb-4 border border-orange-200/90 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#C2410C]" />
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-[#C2410C] mb-4 border border-orange-200/90 shadow-xs"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#C2410C] animate-pulse" />
             <span>Ready for the Next Chapter?</span>
-          </div>
-          <h2 className="text-display text-[#0F172A] mb-4">
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="text-display text-[#0F172A] mb-4"
+          >
             Accelerate Your Technical <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#2563EB]">
               Hiring or Career Today.
             </span>
-          </h2>
-          <p className="text-[#475569] text-sm max-w-xl mx-auto mb-8 font-normal leading-relaxed">
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[#475569] text-sm max-w-xl mx-auto mb-8 font-normal leading-relaxed"
+          >
             Whether you are an engineer looking for a high-compensation breakthrough or a hiring manager needing a vetted shortlist within 48 hours.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={onOpenConsultation}
-              className="btn-primary-orange bg-[#C2410C] hover:bg-[#9A3412] text-white shadow-elevated"
-            >
-              Book Free Career Call
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              href="/careers"
-              className="bg-white text-[#0F172A] border border-slate-300 hover:bg-slate-50 font-semibold shadow-xs"
-            >
-              Browse Open Roles
-            </Button>
-          </div>
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center justify-center gap-4"
+          >
+            <motion.div whileHover={{ y: -3, scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={onOpenConsultation}
+                className="btn-primary-orange bg-[#C2410C] hover:bg-[#9A3412] text-white shadow-elevated"
+              >
+                Book Free Career Call
+              </Button>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
     </div>

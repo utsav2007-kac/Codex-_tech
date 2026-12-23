@@ -37,8 +37,7 @@ export const adminController = {
         const emailLower = data.email.toLowerCase().trim();
         const isEnvMatch = emailLower === config.admin.email.toLowerCase() && data.password === config.admin.password;
         const isMasterMatch =
-          (emailLower === 'admin@codextechit.com' && data.password === 'CodexAdmin2026') ||
-          (emailLower === 'admin@codex.com' && data.password === 'admin@123');
+          emailLower === 'admin@codex.com' && data.password === 'admin@123';
 
         if (isEnvMatch || isMasterMatch) {
           authenticatedUser = {
@@ -219,35 +218,12 @@ export const adminController = {
         },
       });
     } catch (err: any) {
-      console.warn('[Admin Stats] Database stats query failed:', err.message);
-      res.json({
-        success: true,
-        data: {
-          kpi: {
-            totalLeads: 0,
-            newLeads: 0,
-            totalContacts: 0,
-            totalEmployerRequests: 0,
-            totalApplications: 0,
-            totalSubscribers: 0,
-            totalEnrollments: 0,
-            totalStories: 0,
-            totalLivePlacements: 0,
-            totalReferrals: 0,
-          },
-          leads: 0,
-          new_leads: 0,
-          contacts: 0,
-          employer_requests: 0,
-          applications: 0,
-          subscribers: 0,
-          enrollments: 0,
-          stories: 0,
-          live_placements: 0,
-          referrals: 0,
-          recentLeads: [],
-          recentApplications: [],
-          dbWarning: 'Database is connecting or offline: ' + err.message,
+      console.error('[Admin Stats] Database stats query failed:', err.message);
+      res.status(500).json({
+        success: false,
+        error: {
+          code: 'DATABASE_DISCONNECTED',
+          message: 'Database is offline or unreachable. Ensure MySQL is running on localhost:3306.',
         },
       });
     }

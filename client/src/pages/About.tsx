@@ -176,12 +176,6 @@ export const About: React.FC = () => {
                 <span>Book a Consultation</span>
                 <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Link
-                to="/services"
-                className="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-heading font-bold text-sm transition-all border border-slate-200 shadow-xs flex items-center justify-center hover:border-slate-300"
-              >
-                Explore All Services
-              </Link>
             </div>
           </div>
         </div>

@@ -30,6 +30,20 @@ export const formsController = {
     try {
       const data = consultationSchema.parse(req.body);
 
+      let resolvedSource = data.source;
+      if (!resolvedSource || resolvedSource === 'website') {
+        const referer = req.get('referer');
+        if (referer) {
+          try {
+            resolvedSource = new URL(referer).pathname || 'website';
+          } catch {
+            resolvedSource = 'website';
+          }
+        } else {
+          resolvedSource = 'website';
+        }
+      }
+
       const lead = await prisma.lead.create({
         data: {
           name: data.name,
@@ -41,7 +55,7 @@ export const formsController = {
           visa_status: data.visa_status,
           service_interest: data.service_interest,
           preferred_datetime: data.preferred_datetime || null,
-          source: data.source || 'website',
+          source: resolvedSource,
           plan: data.plan || null,
           message: data.message || null,
           referral_code: (data as any).referral_code || null,

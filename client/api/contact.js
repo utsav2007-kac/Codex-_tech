@@ -74,7 +74,7 @@ export default async function handler(req, res) {
     const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
     const smtpPort = parseInt(process.env.SMTP_PORT || '587', 10);
     const smtpFrom = process.env.SMTP_FROM || `Codex Tech-IT <${smtpUser}>`;
-    const recipientEmail = process.env.NOTIFY_EMAIL || 'kachhadiyautsav13@gmail.com';
+    const recipientEmail = process.env.NOTIFY_EMAIL || 'kachhadiyautsav9@gmail.com';
 
     const emailHtml = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 620px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;">
