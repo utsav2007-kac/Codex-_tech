@@ -275,7 +275,7 @@ async function prerender() {
   if (indexHtml.includes("{'") || indexHtml.includes("{`")) {
     throw new Error('❌ BUILD FAILED: Found leaked JSX curly brace expression in generated HTML!');
   }
-  if (!indexHtml.includes('We Deliver Jobs') || !indexHtml.includes('Faster.')) {
+  if (!indexHtml.includes('Build Your IT Career.') || !indexHtml.includes('Global Opportunities.')) {
     throw new Error('❌ BUILD FAILED: Headline missing from pre-rendered HTML!');
   }
 

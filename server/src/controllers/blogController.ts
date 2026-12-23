@@ -55,7 +55,7 @@ function shouldCountView(ip: string, slug: string): boolean {
 }
 
 // HTML Sanitizer Configuration (Permits figures, responsive images, captions, callouts and tables)
-const sanitizeOptions: sanitizeHtml.IOptions = {
+const sanitizeOptions: Parameters<typeof sanitizeHtml>[1] = {
   allowedTags: [
     'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'p', 'a', 'ul', 'ol',
     'li', 'b', 'i', 'strong', 'em', 'strike', 'code', 'hr', 'br', 'div',
